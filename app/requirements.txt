@@ -1,0 +1,7 @@
+# Dépendances lues par Streamlit Community Cloud (dossier du point d'entrée app/app.py,
+# prioritaire sur environment.yml à la racine, qui sert au pipeline complet).
+streamlit>=1.37
+pandas>=2.0
+pyarrow>=15
+plotly>=5.20
+numpy>=1.26

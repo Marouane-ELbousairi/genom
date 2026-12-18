@@ -6,7 +6,15 @@ __pycache__/
 presentation/node_modules/
 
 # Données volumineuses (re-téléchargées par `make download` puis régénérées)
-data/
+# Exception : les matrices d'expression traitées (≈165 Mo) sont versionnées,
+# car l'application déployée (Streamlit Cloud) en a besoin pour ses graphiques.
+data/*
+!data/processed/
+data/processed/*
+!data/processed/*/
+data/processed/*/*
+!data/processed/*/expr.parquet
+!data/processed/*/meta.parquet
 
 # Exports Power BI (régénérés par `make powerbi`, fichiers > 50 Mo)
 powerbi/*.csv
