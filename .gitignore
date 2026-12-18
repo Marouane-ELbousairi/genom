@@ -1,0 +1,16 @@
+# Environnements
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+presentation/node_modules/
+
+# Données volumineuses (re-téléchargées par `make download` puis régénérées)
+data/
+
+# Exports Power BI (régénérés par `make powerbi`, fichiers > 50 Mo)
+powerbi/*.csv
+
+# Système / local
+.DS_Store
+.claude/settings.local.json

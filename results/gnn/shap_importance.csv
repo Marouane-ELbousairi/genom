@@ -1,0 +1,34 @@
+feature,mean_abs_shap,family
+athero_t:HAEC|oeFAM110D_vs_CTL,0.034560513,atherosclerosis
+athero_t:HAEC|oePLVAP_vs_CTL,0.022070402,atherosclerosis
+plaque_t:plaque_vs_intact,0.013175431,atherosclerosis
+genomic:is_X,0.011014255,genomic
+genomic:mean_expr,0.008850328,genomic
+horm_t:GSE86457|neural_stem_cell|Testo_10nM_vs_DMSO,0.0069460436,hormone
+plaque_t:plaque_effect_female_minus_male,0.0050032223,atherosclerosis
+horm_t:GSE171709|Smooth Muscle|E2_30h_vs_0h,0.0031288296,hormone
+graph:degree,0.0026273218,graph
+horm_t:GSE86457|neural_stem_cell|DHT_10nM_vs_DMSO,0.0020935142,hormone
+chrom_t:XY_vs_XX,0.001858249,chromosome
+chrom_t:XXY_vs_XX,0.0008187605,chromosome
+esr1:max_signal,0.0,ESR1
+fcg:inguinal adipose|frac_interaction,0.0,FCG
+esr1:peaks,0.0,ESR1
+genomic:is_Y,0.0,genomic
+fcg:liver|frac_interaction,0.0,FCG
+fcg:liver|frac_hormone,0.0,FCG
+fcg:liver|frac_gonad,0.0,FCG
+fcg:liver|frac_chrom,0.0,FCG
+horm_t:GSE115112|breast_organoid|E2_24h_vs_control,0.0,hormone
+fcg:inguinal adipose|frac_hormone,0.0,FCG
+fcg:inguinal adipose|frac_gonad,0.0,FCG
+fcg:inguinal adipose|frac_chrom,0.0,FCG
+horm_t:GSE115112|breast_organoid|E2_6h_vs_control,0.0,hormone
+chrom_t:XXY_vs_XY,0.0,chromosome
+athero_t:TeloHAEC|oePLVAP_vs_CTL,0.0,atherosclerosis
+athero_t:TeloHAEC|oeFAM110D_vs_CTL,0.0,atherosclerosis
+horm_t:GSE86457|neural_stem_cell|Testo_100nM_vs_DMSO,0.0,hormone
+horm_t:GSE86457|neural_stem_cell|R1881_1nM_vs_DMSO,0.0,hormone
+horm_t:GSE86457|neural_stem_cell|DHT_100nM_vs_DMSO,0.0,hormone
+horm_t:GSE171709|Endothelial|E2_30h_vs_0h,0.0,hormone
+chrom_dosage:XX_minus_XY,0.0,chromosome

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mode d'emploi de l'explorateur de gènes</title>
+<meta name="claude:search" content="Mode d'emploi en français d'une application d'exploration de gènes qui compare l'expression génique entre hommes et femmes, selon les hormones et les chromosomes sexuels. Explique pas à pas les neuf onglets du site, le vocabulaire de base (logFC, padj), trois parcours guidés et les problèmes courants. Présenté comme un manuel utilisateur avec sommaire latéral, tableaux et encadrés, destiné à des lecteurs sans formation scientifique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Manuel utilisateur : colonne de lecture unique, sommaire collant à gauche.
+   Papier neutre légèrement froid, encre sombre, accent prune ; teal = chromosome X, ambre = chromosome Y. */
+:root{
+  --bg:#f3f3f0; --surface:#ffffff; --surface-2:#eceae5;
+  --ink:#15191d; --muted:#5a646d; --line:#e1e0da;
+  --accent:#9c1a5e; --accent-soft:#fbeaf2;
+  --x:#246d7c; --y:#9a5a00; --ok:#2f6b3c; --warn:#9a5a00;
+  --display:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --maxw:68ch;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15181b; --surface:#1d2126; --surface-2:#262b31;
+    --ink:#e9eaec; --muted:#9ba4ad; --line:#2d333a;
+    --accent:#ff85b7; --accent-soft:#33161f;
+    --x:#6fc3d4; --y:#e8a74a; --ok:#7fc08d; --warn:#e8a74a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15181b; --surface:#1d2126; --surface-2:#262b31;
+  --ink:#e9eaec; --muted:#9ba4ad; --line:#2d333a;
+  --accent:#ff85b7; --accent-soft:#33161f;
+  --x:#6fc3d4; --y:#e8a74a; --ok:#7fc08d; --warn:#e8a74a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--body); font-size:17px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{display:grid; grid-template-columns:minmax(0,1fr); gap:32px; max-width:1180px; margin:0 auto; padding:0 20px 80px}
+@media (min-width:1000px){ .wrap{grid-template-columns:250px minmax(0,1fr); gap:48px; padding-inline:32px} }
+
+/* ---------- en-tête ---------- */
+header.top{border-bottom:1px solid var(--line); background:var(--surface); margin-bottom:36px}
+.top-in{max-width:1180px; margin:0 auto; padding:34px 20px 30px}
+@media (min-width:1000px){ .top-in{padding-inline:32px} }
+.eyebrow{font-family:var(--display); font-size:12.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin:0 0 10px}
+h1{font-family:var(--display); font-weight:700; font-size:clamp(28px,5vw,40px); line-height:1.12; margin:0 0 12px; text-wrap:balance; letter-spacing:-.015em}
+.lede{margin:0; color:var(--muted); max-width:62ch; font-size:18px}
+
+/* ---------- sommaire ---------- */
+nav.toc{font-family:var(--display); font-size:14px}
+@media (min-width:1000px){ nav.toc{position:sticky; top:24px; align-self:start; max-height:calc(100vh - 48px); overflow:auto} }
+nav.toc p{font-size:11.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:0 0 10px}
+nav.toc ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px}
+nav.toc a{display:flex; gap:9px; padding:6px 9px; border-radius:6px; color:var(--ink); text-decoration:none; border-left:2px solid transparent}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.on{background:var(--accent-soft); border-left-color:var(--accent); color:var(--accent); font-weight:600}
+nav.toc a span{color:var(--muted); font-variant-numeric:tabular-nums; min-width:1.4em}
+nav.toc a.on span{color:var(--accent)}
+nav.toc a:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+
+main{max-width:var(--maxw); min-width:0}
+section{margin:0 0 54px; scroll-margin-top:20px}
+h2{font-family:var(--display); font-weight:700; font-size:25px; line-height:1.2; margin:0 0 6px; letter-spacing:-.01em; text-wrap:balance}
+h2 .num{color:var(--accent); font-variant-numeric:tabular-nums; margin-right:10px}
+h3{font-family:var(--display); font-weight:600; font-size:18px; margin:30px 0 8px; text-wrap:balance}
+.sub{color:var(--muted); margin:0 0 18px; font-size:16px}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+ul,ol.steps{margin:0 0 14px; padding-left:20px}
+li{margin-bottom:7px}
+strong{font-weight:600}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--surface-2); padding:1.5px 5px; border-radius:4px; border:1px solid var(--line)}
+kbd{font-family:var(--display); font-size:.8em; font-weight:600}
+
+/* ---------- blocs ---------- */
+.term{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 18px}
+.pill{font-family:var(--display); font-size:13px; font-weight:600; padding:4px 11px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line)}
+.pill.x{color:var(--x); border-color:color-mix(in srgb,var(--x) 35%,transparent)}
+.pill.y{color:var(--y); border-color:color-mix(in srgb,var(--y) 35%,transparent)}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:0 0 18px}
+.card h4{font-family:var(--display); font-size:15px; margin:0 0 8px; font-weight:600}
+
+.note{border-left:3px solid var(--accent); background:var(--accent-soft); padding:13px 16px; border-radius:0 8px 8px 0; margin:0 0 18px; font-size:16px}
+.note.ok{border-left-color:var(--ok); background:color-mix(in srgb,var(--ok) 9%,transparent)}
+.note.warn{border-left-color:var(--warn); background:color-mix(in srgb,var(--warn) 11%,transparent)}
+.note p:last-child{margin-bottom:0}
+.note .tag{font-family:var(--display); font-size:11.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; display:block; margin-bottom:5px; color:var(--accent)}
+.note.ok .tag{color:var(--ok)} .note.warn .tag{color:var(--warn)}
+
+.tablewrap{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line); border-radius:9px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:15.5px; font-family:var(--display); font-weight:500}
+th,td{text-align:left; padding:9px 13px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+
+pre{background:var(--surface-2); border:1px solid var(--line); border-radius:9px; padding:14px 16px; overflow-x:auto; margin:0 0 18px}
+pre code{background:none; border:none; padding:0; font-size:14px; line-height:1.6}
+
+/* ---------- bandeau des onglets ---------- */
+.tabstrip{display:flex; flex-wrap:wrap; gap:5px; padding:11px; background:var(--surface); border:1px solid var(--line); border-radius:10px; margin:0 0 20px}
+.tabstrip span{font-family:var(--display); font-size:12.5px; font-weight:500; padding:5px 10px; border-radius:6px; background:var(--surface-2); color:var(--muted); border:1px solid transparent}
+.tabstrip span.here{background:var(--accent); color:#fff; font-weight:600}
+:root[data-theme="dark"] .tabstrip span.here,
+:root:not([data-theme="light"]) .tabstrip span.here{color:#1a0c13}
+
+figure{margin:0 0 18px}
+figcaption{font-family:var(--display); font-size:13px; color:var(--muted); margin-top:7px}
+svg{max-width:100%; height:auto; display:block}
+
+footer{max-width:var(--maxw); margin:0 auto; padding:26px 0 0; border-top:1px solid var(--line); color:var(--muted); font-size:14.5px; font-family:var(--display)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important; scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <p class="eyebrow">Manuel d'utilisation</p>
+    <h1>Mode d'emploi de l'explorateur de gènes</h1>
+    <p class="lede">Comment se servir du site, de A à Z, sans aucune connaissance en informatique ni en biologie. Chaque partie est décrite dans l'ordre où elle apparaît à l'écran : ce que vous voyez, comment le lire, et un exemple concret.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Sommaire">
+    <p>Sommaire</p>
+    <ol>
+      <li><a href="#ouvrir"><span>1</span> Ouvrir le site</a></li>
+      <li><a href="#mots"><span>2</span> Quatre mots à connaître</a></li>
+      <li><a href="#barre"><span>3</span> La colonne de gauche</a></li>
+      <li><a href="#onglet1"><span>4</span> Vue d'ensemble</a></li>
+      <li><a href="#onglet2"><span>5</span> Sexe (humain)</a></li>
+      <li><a href="#onglet3"><span>6</span> Hormones</a></li>
+      <li><a href="#onglet4"><span>7</span> Chromosomes</a></li>
+      <li><a href="#onglet5"><span>8</span> Hormone × chromosome</a></li>
+      <li><a href="#onglet6"><span>9</span> Réseau</a></li>
+      <li><a href="#onglet7"><span>10</span> IA explicable</a></li>
+      <li><a href="#onglet8"><span>11</span> CVAE contrefactuel</a></li>
+      <li><a href="#onglet9"><span>12</span> Enrichissements</a></li>
+      <li><a href="#parcours"><span>13</span> Trois parcours guidés</a></li>
+      <li><a href="#problemes"><span>14</span> Problèmes courants</a></li>
+      <li><a href="#retenir"><span>15</span> À retenir</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+  <!-- 1 -->
+  <section id="ouvrir">
+    <h2><span class="num">1</span>Ouvrir le site</h2>
+    <p>Ouvrez l'application Terminal et tapez ces deux lignes :</p>
+<pre><code>cd ~/Desktop/genom
+make app</code></pre>
+    <p>Votre navigateur s'ouvre tout seul sur <code>http://localhost:8501</code>. Si ce n'est pas le cas, ouvrez cette adresse à la main.</p>
+    <p>Pour fermer le site : revenez dans le Terminal et appuyez sur <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+    <div class="note">
+      <span class="tag">Bon à savoir</span>
+      <p>Le site fonctionne sur votre ordinateur uniquement. Rien n'est envoyé sur Internet, et personne d'autre ne peut y accéder.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="mots">
+    <h2><span class="num">2</span>Quatre mots à connaître, une fois pour toutes</h2>
+    <p class="sub">Tout le site repose sur ces quatre notions. Prenez deux minutes, le reste coulera de source.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Mot</th><th>Traduction simple</th><th>Exemple</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Gène</strong></td><td>Une « fiche recette » de l'organisme. Le site en connaît environ 20 000.</td><td><code>XIST</code>, <code>ESR1</code></td></tr>
+          <tr><td><strong>Expression</strong></td><td>À quel point la recette est utilisée dans un tissu.</td><td>Forte dans le cœur, faible dans la peau</td></tr>
+          <tr><td><strong>logFC</strong></td><td>De combien l'expression change entre deux groupes.</td><td><code>+1</code> = 2 fois plus ; <code>+2</code> = 4 fois ; <code>−1</code> = 2 fois moins</td></tr>
+          <tr><td><strong>padj</strong></td><td>Le risque de se tromper en annonçant une différence.</td><td><code>0,001</code> = très fiable ; au-dessus de <code>0,05</code> = on ne conclut rien</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 108" role="img" aria-label="Échelle du logFC : moins deux correspond à quatre fois moins, zéro à aucun changement, plus deux à quatre fois plus.">
+        <defs>
+          <linearGradient id="sc" x1="0" x2="1">
+            <stop offset="0%" stop-color="currentColor" stop-opacity=".55"/>
+            <stop offset="50%" stop-color="currentColor" stop-opacity=".12"/>
+            <stop offset="100%" stop-color="currentColor" stop-opacity=".55"/>
+          </linearGradient>
+        </defs>
+        <g color="var(--accent)">
+          <rect x="20" y="34" width="600" height="13" rx="6.5" fill="url(#sc)"/>
+        </g>
+        <g stroke="var(--line)" stroke-width="1.5">
+          <line x1="20" y1="28" x2="20" y2="53"/><line x1="170" y1="30" x2="170" y2="51"/>
+          <line x1="320" y1="24" x2="320" y2="57" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="470" y1="30" x2="470" y2="51"/><line x1="620" y1="28" x2="620" y2="53"/>
+        </g>
+        <g font-family="Archivo,sans-serif" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">
+          <text x="20" y="20">−2</text><text x="170" y="20">−1</text><text x="320" y="16">0</text><text x="470" y="20">+1</text><text x="620" y="20">+2</text>
+        </g>
+        <g font-family="Archivo,sans-serif" font-size="13" fill="var(--muted)" text-anchor="middle">
+          <text x="20" y="71">4× moins</text><text x="170" y="71">2× moins</text>
+          <text x="320" y="75">aucun changement</text>
+          <text x="470" y="71">2× plus</text><text x="620" y="71">4× plus</text>
+        </g>
+        <g font-family="Archivo,sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+          <text x="120" y="98" fill="var(--muted)">plutôt masculin</text>
+          <text x="520" y="98" fill="var(--muted)">plutôt féminin</text>
+        </g>
+      </svg>
+      <figcaption>L'échelle du logFC. Dans l'onglet « Sexe », la droite correspond aux femmes, la gauche aux hommes.</figcaption>
+    </figure>
+
+    <div class="note">
+      <span class="tag">La règle d'or du site</span>
+      <p>Une différence n'est retenue que si <code>padj</code> est inférieur à 0,05 <strong>et</strong> si le changement dépasse 0,25 de <code>logFC</code>. Le site affiche alors <code>significatif = vrai</code>.</p>
+    </div>
+    <div class="note warn">
+      <span class="tag">Deux pièges classiques</span>
+      <p><strong>Significatif ne veut pas dire important.</strong> Avec 2 000 personnes, une différence minuscule devient significative.</p>
+      <p><strong>Non significatif ne veut pas dire « pas de différence ».</strong> Cela veut dire qu'on n'a pas assez de données pour trancher.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="barre">
+    <h2><span class="num">3</span>La colonne de gauche</h2>
+    <p class="sub">Visible depuis tous les onglets, elle pilote l'ensemble du site.</p>
+    <ol class="steps">
+      <li><strong>Le menu « Gène »</strong> — le cœur du site. Cliquez dessus, tapez les premières lettres d'un nom de gène, puis choisissez-le. Tous les onglets se mettent à jour instantanément.</li>
+      <li><strong>Les exemples proposés</strong> en dessous (<code>XIST</code>, <code>KDM6A</code>, <code>KDM5C</code>, <code>DDX3X</code>, <code>ESR1</code>, <code>AR</code>, <code>PGR</code>, <code>GREB1</code>, <code>PLVAP</code>) sont de bons gènes pour découvrir le site. Commencez par <code>XIST</code>.</li>
+      <li><strong>« Facteur dominant (FCG souris) »</strong> — un mot par tissu, qui résume ce qui explique le mieux l'expression de ce gène chez la souris.</li>
+    </ol>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Mot affiché</th><th>Ce qu'il veut dire</th></tr></thead>
+        <tbody>
+          <tr><td><code>hormone</code></td><td>Ce sont les hormones qui commandent</td></tr>
+          <tr><td><code>chrom</code></td><td>C'est le fait d'avoir XX ou XY</td></tr>
+          <tr><td><code>gonad</code></td><td>Ce sont les ovaires ou les testicules</td></tr>
+          <tr><td><code>interaction</code></td><td>Hormones et chromosomes se combinent</td></tr>
+          <tr><td><code>none</code></td><td>Aucun effet assez net pour conclure — le cas le plus fréquent, c'est normal</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <p>Le nom des gènes s'écrit <strong>en majuscules</strong> (<code>XIST</code>, pas <code>xist</code>). Si un gène n'apparaît pas dans la liste, c'est qu'il n'a été mesuré dans aucun des jeux de données.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="onglet1">
+    <h2><span class="num">4</span>Vue d'ensemble : la réponse en un coup d'œil</h2>
+    <div class="tabstrip" aria-hidden="true">
+      <span class="here">Vue d'ensemble</span><span>Sexe</span><span>Hormones</span><span>Chromosomes</span><span>Hormone × chromosome</span><span>Réseau</span><span>IA</span><span>CVAE</span><span>Enrichissements</span>
+    </div>
+    <h3>Les quatre chiffres en haut</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Encadré</th><th>Ce qu'il signifie</th></tr></thead>
+        <tbody>
+          <tr><td>Tissus GTEx biaisés par le sexe</td><td>Dans combien des 5 tissus (cœur, aorte, coronaire…) ce gène diffère entre hommes et femmes. <code>5 / 5</code> = dans tous</td></tr>
+          <tr><td>Chromosome</td><td><span class="pill x">X</span> <span class="pill y">Y</span> ou <span class="pill">autosome</span> (chromosome présent chez tout le monde)</td></tr>
+          <tr><td>Contrastes hormonaux significatifs</td><td>Combien de fois ce gène a réagi à un traitement hormonal</td></tr>
+          <tr><td>P(biais sexuel) — GAT</td><td>La prédiction de l'intelligence artificielle, entre 0 et 1. <code>0,80</code> = le modèle parie fortement sur une différence</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>La barre colorée</h3>
+    <p>Elle se lit comme un camembert mis à plat et répond à la question centrale du projet : pour ce gène, qu'est-ce qui explique son expression ? Chaque couleur est une cause, et plus sa part est large, plus elle compte. <code>residual</code> est la part qu'on n'explique pas — souvent la plus grande, c'est attendu.</p>
+    <div class="note ok">
+      <span class="tag">Exemple à essayer</span>
+      <p>Choisissez <code>XIST</code>. Vous verrez <code>5 / 5</code> tissus et chromosome <span class="pill x">X</span> : c'est le gène qui éteint le deuxième chromosome X chez les femmes, donc il est massivement plus actif chez elles. C'est le meilleur test pour vérifier que le site fonctionne.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="onglet2">
+    <h2><span class="num">5</span>Sexe (humain) : hommes contre femmes</h2>
+    <div class="tabstrip" aria-hidden="true">
+      <span>Vue d'ensemble</span><span class="here">Sexe</span><span>Hormones</span><span>Chromosomes</span><span>Hormone × chromosome</span><span>Réseau</span><span>IA</span><span>CVAE</span><span>Enrichissements</span>
+    </div>
+    <h3>Le graphique du haut</h3>
+    <p>Un point par jeu de données.</p>
+    <ul>
+      <li>Point <strong>à droite</strong> du trait vertical : le gène est plus actif <strong>chez les femmes</strong>.</li>
+      <li>Point <strong>à gauche</strong> : plus actif <strong>chez les hommes</strong>.</li>
+      <li>Point <strong>sur le trait</strong> : pas de différence.</li>
+      <li>La barre horizontale autour du point est la marge d'erreur. <strong>Si elle touche le trait, la différence n'est pas fiable.</strong></li>
+    </ul>
+    <h3>Le menu « Distribution dans »</h3>
+    <p>Choisissez un jeu de données pour voir les <strong>vraies mesures</strong>, pas le résumé. Chaque point est une personne. Deux boîtes côte à côte : femmes et hommes. Des boîtes qui ne se chevauchent pas indiquent une différence nette.</p>
+    <p>Le tableau du bas reprend tout en chiffres, prêt à être recopié dans un rapport.</p>
+    <div class="note ok">
+      <span class="tag">Trois gènes, trois cas de figure</span>
+      <div class="tablewrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>Gène</th><th class="num">logFC</th><th>Lecture</th></tr></thead>
+          <tbody>
+            <tr><td><code>XIST</code></td><td class="num">+9,8</td><td>Les femmes en ont environ 900 fois plus</td></tr>
+            <tr><td><code>RPS4Y1</code></td><td class="num">−9,1</td><td>Gène du chromosome Y, donc masculin</td></tr>
+            <tr><td><code>KDM6A</code></td><td class="num">+0,66</td><td>Petite différence, mais mesurée de façon extrêmement fiable</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="onglet3">
+    <h2><span class="num">6</span>Hormones : réaction aux traitements</h2>
+    <div class="tabstrip" aria-hidden="true">
+      <span>Vue d'ensemble</span><span>Sexe</span><span class="here">Hormones</span><span>Chromosomes</span><span>Hormone × chromosome</span><span>Réseau</span><span>IA</span><span>CVAE</span><span>Enrichissements</span>
+    </div>
+    <p><strong>Les barres horizontales</strong> : une par expérience. Chaque barre dit si le gène augmente (vers la droite) ou diminue (vers la gauche) après un traitement hormonal — œstradiol, testostérone, DHT — ou après avoir forcé un autre gène.</p>
+    <p><strong>La carte de chaleur en bas</strong> (« Récepteurs hormonaux par dataset ») montre les récepteurs, c'est-à-dire les « antennes » par lesquelles l'hormone agit. Clair = l'antenne est présente ; foncé = absente. C'est souvent l'explication quand un tissu ne réagit pas : sans antenne, pas de signal.</p>
+    <div class="note ok">
+      <span class="tag">Exemple réel</span>
+      <p>Dans les organoïdes de sein traités à l'œstradiol, <code>MYH15</code> monte de <code>+2,2</code> de logFC, soit environ 4,5 fois plus. À l'inverse, les cellules vasculaires de l'étude GSE171709 ne montrent aucune réaction : regardez la carte des récepteurs, vous comprendrez pourquoi.</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="onglet4">
+    <h2><span class="num">7</span>Chromosomes : l'effet XX, XY, XXY, X0</h2>
+    <div class="tabstrip" aria-hidden="true">
+      <span>Vue d'ensemble</span><span>Sexe</span><span>Hormones</span><span class="here">Chromosomes</span><span>Hormone × chromosome</span><span>Réseau</span><span>IA</span><span>CVAE</span><span>Enrichissements</span>
+    </div>
+    <p><strong>Le graphique du haut</strong> montre des cellules souches identiques, sauf leurs chromosomes sexuels. Quatre colonnes : <code>X0</code> (un seul X), <code>XX</code>, <code>XY</code>, <code>XXY</code>. Les points montent-ils avec le nombre de X ? Alors le gène est sensible au dosage.</p>
+    <p><strong>Le tableau</strong> donne les comparaisons chiffrées (XY contre XX, etc.).</p>
+    <p><strong>Le graphique du bas</strong> compare tous les gènes du chromosome X à tous les autres. Le trait rouge indique où se situe votre gène. S'il est très à droite, votre gène « échappe » à l'extinction du deuxième X — un petit groupe de gènes très étudiés.</p>
+    <div class="note">
+      <span class="tag">À savoir</span>
+      <p>La plupart des gènes du X ne montrent <strong>aucune</strong> différence entre XX et XY. C'est normal, et c'est même un résultat : l'organisme compense automatiquement le deuxième chromosome X.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="onglet5">
+    <h2><span class="num">8</span>Hormone × chromosome : le cœur du projet</h2>
+    <div class="tabstrip" aria-hidden="true">
+      <span>Vue d'ensemble</span><span>Sexe</span><span>Hormones</span><span>Chromosomes</span><span class="here">Hormone × chromosome</span><span>Réseau</span><span>IA</span><span>CVAE</span><span>Enrichissements</span>
+    </div>
+    <p>Cet onglet répond à la question : les hormones et les chromosomes agissent-ils séparément, ou se combinent-ils ?</p>
+    <p>En bas du graphique, les trois traitements (<code>none</code>, <code>T</code>, <code>E2</code>). Deux lignes de couleur : <code>XX</code> et <code>XY</code>.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 200" role="img" aria-label="À gauche, deux lignes parallèles : aucune interaction. À droite, deux lignes qui se croisent : interaction.">
+        <g font-family="Archivo,sans-serif" font-size="13" fill="var(--muted)">
+          <text x="10" y="16" font-weight="600" fill="var(--ink)">Lignes parallèles</text>
+          <text x="10" y="34">pas d'interaction</text>
+          <text x="340" y="16" font-weight="600" fill="var(--ink)">Lignes qui se croisent</text>
+          <text x="340" y="34">interaction</text>
+        </g>
+        <g stroke="var(--line)" stroke-width="1.5">
+          <line x1="20" y1="160" x2="290" y2="160"/><line x1="20" y1="50" x2="20" y2="160"/>
+          <line x1="350" y1="160" x2="620" y2="160"/><line x1="350" y1="50" x2="350" y2="160"/>
+        </g>
+        <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="50,135 155,105 265,75" stroke="var(--x)"/>
+          <polyline points="50,105 155,75 265,45" stroke="var(--y)"/>
+          <polyline points="380,135 485,100 595,65" stroke="var(--x)"/>
+          <polyline points="380,65 485,100 595,135" stroke="var(--y)"/>
+        </g>
+        <g fill="var(--x)"><circle cx="50" cy="135" r="4"/><circle cx="155" cy="105" r="4"/><circle cx="265" cy="75" r="4"/>
+          <circle cx="380" cy="135" r="4"/><circle cx="485" cy="100" r="4"/><circle cx="595" cy="65" r="4"/></g>
+        <g fill="var(--y)"><circle cx="50" cy="105" r="4"/><circle cx="155" cy="75" r="4"/><circle cx="265" cy="45" r="4"/>
+          <circle cx="380" cy="65" r="4"/><circle cx="485" cy="100" r="4"/><circle cx="595" cy="135" r="4"/></g>
+        <g font-family="Archivo,sans-serif" font-size="12" fill="var(--muted)" text-anchor="middle">
+          <text x="50" y="178">none</text><text x="155" y="178">T</text><text x="265" y="178">E2</text>
+          <text x="380" y="178">none</text><text x="485" y="178">T</text><text x="595" y="178">E2</text>
+        </g>
+        <g font-family="Archivo,sans-serif" font-size="12" font-weight="600">
+          <text x="276" y="79" fill="var(--x)">XX</text><text x="276" y="49" fill="var(--y)">XY</text>
+        </g>
+      </svg>
+      <figcaption>Le seul geste à faire dans cet onglet : regarder si les deux lignes restent parallèles.</figcaption>
+    </figure>
+
+    <p>Les tableaux en dessous chiffrent chaque effet. Regardez la colonne <code>padj_interaction</code> : en dessous de 0,05, l'interaction est confirmée.</p>
+    <div class="note warn">
+      <span class="tag">Résultat obtenu sur ces données</span>
+      <p>Les lignes sont presque toujours parallèles et <strong>aucune interaction n'est confirmée</strong>. Le gène le mieux classé, <code>Anks3</code> (22 % de variance attribuée à l'interaction), a un <code>padj_interaction</code> de 1,0 : c'est une piste à explorer, pas une découverte. Avec 5 souris par groupe, le site n'a pas la puissance de trancher — et c'est honnête de le dire ainsi.</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="onglet6">
+    <h2><span class="num">9</span>Réseau : les gènes voisins</h2>
+    <div class="tabstrip" aria-hidden="true">
+      <span>Vue d'ensemble</span><span>Sexe</span><span>Hormones</span><span>Chromosomes</span><span>Hormone × chromosome</span><span class="here">Réseau</span><span>IA</span><span>CVAE</span><span>Enrichissements</span>
+    </div>
+    <p>Votre gène est au centre, ses partenaires autour. Chaque trait est un lien connu :</p>
+    <ul>
+      <li><strong>Bleu foncé</strong> : un gène régulateur commande votre gène.</li>
+      <li><strong>Rouge</strong> : le récepteur des œstrogènes (ESR1) se fixe près de ce gène.</li>
+      <li><strong>Gris</strong> : les deux gènes varient ensemble, sans qu'on sache qui commande.</li>
+    </ul>
+    <p>La couleur des ronds indique si ces voisins diffèrent eux aussi entre hommes et femmes (rouge = oui). Un gène entouré de voisins rouges est probablement dans un circuit lié au sexe.</p>
+    <div class="note">
+      <p>Si l'onglet affiche « 0 voisin direct », ce gène n'a simplement aucun lien répertorié. Essayez un gène plus connu, comme <code>ESR1</code>.</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="onglet7">
+    <h2><span class="num">10</span>IA explicable : peut-on faire confiance au modèle ?</h2>
+    <div class="tabstrip" aria-hidden="true">
+      <span>Vue d'ensemble</span><span>Sexe</span><span>Hormones</span><span>Chromosomes</span><span>Hormone × chromosome</span><span>Réseau</span><span class="here">IA</span><span>CVAE</span><span>Enrichissements</span>
+    </div>
+    <p><strong>Le graphique du haut</strong> compare quatre intelligences artificielles. Deux notes entre 0 et 1, <code>AUROC</code> et <code>AUPRC</code> : plus c'est haut, mieux c'est.</p>
+    <p><strong>Le camembert</strong> répond à : sur quoi le modèle s'appuie-t-il pour décider ? Chaque part est une famille d'indices (hormones, chromosomes, athérosclérose…).</p>
+    <p><strong>Les barres du bas</strong> sont les plus parlantes : elles expliquent la décision <strong>pour votre gène</strong>. Barre vers la droite = cet indice pousse le modèle à annoncer une différence entre les sexes ; vers la gauche = il l'en dissuade.</p>
+    <div class="note warn">
+      <span class="tag">À ne pas cacher dans un rapport</span>
+      <p>Sur ces données, le modèle le plus sophistiqué (<code>gat</code>) est <strong>le moins performant</strong> : 0,69 contre 0,78 pour le plus simple. Tous font bien mieux que le hasard, mais la complexité n'a rien apporté ici. Le modèle repère des <strong>associations, jamais des causes</strong>.</p>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section id="onglet8">
+    <h2><span class="num">11</span>CVAE contrefactuel : « et si… ? »</h2>
+    <div class="tabstrip" aria-hidden="true">
+      <span>Vue d'ensemble</span><span>Sexe</span><span>Hormones</span><span>Chromosomes</span><span>Hormone × chromosome</span><span>Réseau</span><span>IA</span><span class="here">CVAE</span><span>Enrichissements</span>
+    </div>
+    <p>Cet onglet répond à des questions impossibles à poser en vrai : <em>si cette souris avait eu XY au lieu de XX, sans rien changer d'autre, que serait-il arrivé ?</em></p>
+    <ul>
+      <li><strong>Les barres</strong> montrent l'effet estimé de chaque changement imaginaire : XX → XY, ovaires → testicules, rien → œstradiol, rien → testostérone.</li>
+      <li><strong>Le menu « Top gènes pour l'effet »</strong> liste les gènes les plus bousculés par le changement choisi.</li>
+      <li><strong>Le nuage de points du bas</strong> est un contrôle de qualité. Il doit être bien mélangé : si les couleurs se séparent nettement en groupes, le modèle est mal entraîné.</li>
+    </ul>
+    <div class="note ok">
+      <span class="tag">Fiabilité vérifiée</span>
+      <p>Ces prédictions retrouvent les calculs classiques à <code>r</code> entre 0,61 et 0,96, où 1,00 signifie un accord parfait. L'effet des gonades est le mieux reproduit (0,95), l'effet chromosomique le moins bien (0,61) : à mentionner si vous citez ces résultats.</p>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section id="onglet9">
+    <h2><span class="num">12</span>Enrichissements : à quoi servent ces gènes ?</h2>
+    <div class="tabstrip" aria-hidden="true">
+      <span>Vue d'ensemble</span><span>Sexe</span><span>Hormones</span><span>Chromosomes</span><span>Hormone × chromosome</span><span>Réseau</span><span>IA</span><span>CVAE</span><span class="here">Enrichissements</span>
+    </div>
+    <p>Un gène seul dit peu de chose. Cet onglet regroupe les gènes par <strong>fonction biologique</strong>.</p>
+    <p><strong>Le menu « Liste de gènes »</strong> choisit le groupe à examiner. Le nom se lit de gauche à droite :</p>
+<pre><code>de_hormone | GSE115112 | breast_organoid | E2_6h_vs_control | up</code></pre>
+    <p>c'est-à-dire : <em>gènes qui augmentent (<code>up</code>) après 6 heures d'œstradiol dans les organoïdes de sein</em>.</p>
+    <p><strong>Les barres</strong> : plus la barre est longue, plus cette fonction est présente dans la liste. <strong>Le tableau du bas</strong> répond à : dans quelles fonctions biologiques mon gène apparaît-il ?</p>
+    <div class="note ok">
+      <span class="tag">Exemple rassurant</span>
+      <p>Sur les cellules traitées à l'œstradiol, la fonction numéro 1 détectée est « Estrogen Response Late », la réponse aux œstrogènes. Le site retrouve tout seul ce qu'on savait déjà : c'est la preuve que les calculs sont justes.</p>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section id="parcours">
+    <h2><span class="num">13</span>Trois parcours guidés</h2>
+
+    <div class="card">
+      <h4>A. « Ce gène diffère-t-il entre hommes et femmes ? » — 1 minute</h4>
+      <ol class="steps">
+        <li>Tapez le nom du gène dans la barre de gauche.</li>
+        <li>Onglet <strong>Vue d'ensemble</strong> : lisez l'encadré « Tissus GTEx biaisés par le sexe ».</li>
+        <li>Onglet <strong>Sexe</strong> : le point est-il loin du trait vertical, et de quel côté ?</li>
+        <li>Même onglet, menu « Distribution dans » : regardez les vraies mesures.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h4>B. « Est-ce une histoire d'hormones ou de chromosomes ? » — 3 minutes</h4>
+      <ol class="steps">
+        <li>Onglet <strong>Vue d'ensemble</strong> : la barre colorée donne la réponse immédiate.</li>
+        <li>Onglet <strong>Hormones</strong> : le gène réagit-il à un traitement ?</li>
+        <li>Onglet <strong>Chromosomes</strong> : varie-t-il avec le nombre de X ?</li>
+        <li>Onglet <strong>Hormone × chromosome</strong> : les lignes sont-elles parallèles ?</li>
+        <li>Concluez en citant le <code>padj</code> : « effet hormonal confirmé (padj = 0,003), pas d'effet chromosomique ».</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h4>C. « Je prépare une diapositive » — 5 minutes</h4>
+      <ol class="steps">
+        <li>Survolez n'importe quel graphique : une barre d'outils apparaît en haut à droite.</li>
+        <li>Cliquez sur l'icône appareil photo pour enregistrer l'image au format PNG.</li>
+        <li>Dans les tableaux, survolez puis cliquez sur l'icône de téléchargement pour obtenir un fichier CSV.</li>
+        <li>Notez toujours le <code>padj</code> à côté du chiffre : un résultat sans son <code>padj</code> n'est pas interprétable.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section id="problemes">
+    <h2><span class="num">14</span>Problèmes courants</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Ce que vous voyez</th><th>Ce que ça veut dire</th><th>Quoi faire</th></tr></thead>
+        <tbody>
+          <tr><td>Un onglet est vide</td><td>L'étape de calcul n'a pas été lancée</td><td>Dans le Terminal : <code>make all</code></td></tr>
+          <tr><td>« 0 voisin direct »</td><td>Ce gène n'a aucun lien répertorié</td><td>Essayez un gène plus étudié (<code>ESR1</code>)</td></tr>
+          <tr><td>Mon gène est absent du menu</td><td>Il n'a été mesuré dans aucun jeu de données</td><td>Vérifiez l'orthographe, en majuscules</td></tr>
+          <tr><td><code>significant</code> = faux partout</td><td>Aucune différence fiable détectée</td><td>C'est un résultat valable, à rapporter tel quel</td></tr>
+          <tr><td>« Connecting… »</td><td>Le site s'est arrêté dans le Terminal</td><td>Relancez <code>make app</code></td></tr>
+          <tr><td>Le site est lent au premier clic</td><td>Il charge les données en mémoire</td><td>Patientez 10 secondes, ensuite tout est rapide</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section id="retenir">
+    <h2><span class="num">15</span>Les cinq phrases à retenir</h2>
+    <ol class="steps">
+      <li><strong>Tout part du menu « Gène »</strong> à gauche ; les neuf onglets suivent.</li>
+      <li><strong><code>logFC</code> = l'ampleur du changement ; <code>padj</code> = la fiabilité.</strong> Toujours citer les deux.</li>
+      <li><strong>Positif = plutôt féminin, négatif = plutôt masculin</strong> dans l'onglet Sexe.</li>
+      <li><strong>Lignes parallèles = pas d'interaction</strong> dans l'onglet Hormone × chromosome.</li>
+      <li><strong>Un résultat négatif reste un résultat.</strong> Dire « non confirmé avec 5 souris par groupe » est plus juste, et plus solide, que de forcer une conclusion.</li>
+    </ol>
+  </section>
+
+  <footer>Explorateur de gènes — sexe, hormones et chromosomes sexuels. Le site s'exécute en local sur votre ordinateur.</footer>
+  </main>
+</div>
+
+<script>
+const links=[...document.querySelectorAll('nav.toc a')];
+const byId=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const seen=new Set();
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id); });
+  const first=[...document.querySelectorAll('section')].find(s=>seen.has(s.id));
+  links.forEach(a=>a.classList.remove('on'));
+  if(first) byId.get(first.id)?.classList.add('on');
+},{rootMargin:'-10% 0px -70% 0px',threshold:0});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

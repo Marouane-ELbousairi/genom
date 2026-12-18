@@ -1,0 +1,38 @@
+# Configuration centrale du projet (chemins, sources, seuils)
+paths:
+  raw: data/raw
+  processed: data/processed
+  harmonized: data/harmonized
+  results: results
+  powerbi: powerbi
+
+thresholds:
+  padj: 0.05
+  min_abs_logfc: 0.25      # log2 ; 0.25 ≈ 19 % de différence
+  min_cpm: 1.0             # filtre d'expression RNA-seq
+  min_frac_samples: 0.2    # gène exprimé (CPM>min_cpm) dans ≥ 20 % des échantillons
+
+# Tissus GTEx v8 retenus (noms de fichiers "counts-by-tissue")
+gtex_tissues:
+  - heart_left_ventricle
+  - heart_atrial_appendage
+  - artery_aorta
+  - artery_coronary
+  - artery_tibial
+
+spark:
+  driver_memory: 8g        # 8g sur un Air 16 Go ; 12g si 24 Go
+  shuffle_partitions: 16
+
+datasets:
+  GSE176033: {organism: mouse, tech: microarray, role: "FCG hormones x chromosomes (Illumina GPL6885)"}
+  GSE212695: {organism: human, tech: rnaseq,     role: "coeur sain, sexe x chambre (kallisto)"}
+  GSE287081: {organism: human, tech: rnaseq,     role: "HAEC surexpression PLVAP/FAM110D"}
+  GSE171709: {organism: human, tech: microarray, role: "E2 sur progéniteurs SMC/EC"}
+  GSE145079: {organism: human, tech: rnaseq,     role: "hiPSC XX/XY/XXY/X0"}
+  GSE193817: {organism: human, tech: rnaseq,     role: "SMC aortiques, 151 donneurs (TPM)"}
+  GSE115112: {organism: human, tech: rnaseq,     role: "E2 sur organoïdes mammaires"}
+  GSE86457:  {organism: human, tech: rnaseq,     role: "androgènes sur cellules souches neurales"}
+  GSE43292:  {organism: human, tech: microarray, role: "plaque carotidienne vs tissu intact (GPL6244)"}
+  GTEx_v8:   {organism: human, tech: rnaseq,     role: "référence humaine sexe x tissu"}
+  ENCSR000BKN: {organism: human, tech: chipseq,  role: "ESR1 ChIP-seq T-47D + E2"}
