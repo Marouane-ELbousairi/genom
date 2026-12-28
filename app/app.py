@@ -38,7 +38,7 @@ st.markdown("""<style>
 [data-testid="stMain"], [data-testid="stSidebar"] { position: relative; z-index: 1; }
 [data-testid="stSidebar"] { background: rgba(228, 238, 245, 0.8); border-right: 1px solid #d3e0ea; }
 [data-testid="stMainBlockContainer"], .block-container {
-  background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(2px); border: 1px solid #dbe6ee; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78); border: 1px solid #dbe6ee; border-radius: 14px;
   box-shadow: 0 6px 24px rgba(27, 111, 138, 0.08); margin-top: 1rem; margin-bottom: 1.5rem;
   padding: 1.6rem 2rem 2.4rem 2rem !important;
 }
@@ -47,6 +47,24 @@ h2 { border-bottom: 2px solid #2c9a8a33; padding-bottom: .25rem; }
 [data-testid="stTabs"] button[aria-selected="true"] { color: #1b6f8a; }
 [data-testid="stMetric"] { background: #f4f9fb; border: 1px solid #dbe6ee; border-left: 4px solid #2c9a8a;
   border-radius: 8px; padding: .6rem .8rem; }
+
+[data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] style), [data-testid="stElementContainer"]:has(style) {display: none !important;}
+/* ---- Mise en page compacte : tout remonté au maximum, onglets et barre latérale FIXES ---- */
+[data-testid="stHeader"], [data-testid="stSidebarCollapseButton"], [data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapsedControl"] {display: none !important;}
+[data-testid="stMainBlockContainer"], .block-container {padding-top: 0 !important; margin-top: 0.4rem !important;}
+[data-testid="stSidebarHeader"] {display: none !important;}
+[data-testid="stSidebarContent"] {padding-top: 0.6rem !important;}
+[data-testid="stSidebarUserContent"] {padding-top: 0.2rem !important;}
+[data-testid="stSidebar"] h1 {font-size: 1.35rem !important; padding: 0 0 .3rem 0 !important; margin: 0 !important;}
+/* sélecteur de langue : tout en haut de la barre latérale (fixe) */
+.st-key-lang {margin-bottom: 0.2rem;}
+.st-key-lang [role="radiogroup"] {gap: 1rem;}
+[data-testid="stTabs"] [role="tab"] {padding-left: 0.6rem !important; padding-right: 0.6rem !important;}
+[data-testid="stTabs"] [role="tab"] p {font-size: 0.88rem !important;}
+/* barre des 10 onglets : collée en haut de la fenêtre, toujours visible au défilement */
+[data-testid="stTabs"] [role="tablist"] {position: sticky !important; top: 0; z-index: 1001; gap: 0.1rem;
+  background: rgba(247, 251, 253, 0.97); border-bottom: 1px solid #d3e0ea; margin-top: 0;}
 </style>""", unsafe_allow_html=True)
 
 # Masque la barre d'outils (icône GitHub / Fork / menu) et le badge « Hosted with Streamlit » pour les visiteurs.
@@ -62,8 +80,7 @@ LANGS = {"en": "English", "fr": "Français"}
 if "lang" not in st.session_state:
     _q = st.query_params.get("lang", "en")
     st.session_state["lang"] = _q if _q in LANGS else "en"
-LANG = st.columns([6, 2])[1].radio("Langue / Language", list(LANGS), format_func=LANGS.get,
-                                   horizontal=True, key="lang")
+LANG = st.sidebar.radio("Langue / Language", list(LANGS), format_func=LANGS.get, horizontal=True, key="lang")
 st.query_params["lang"] = LANG
 
 
