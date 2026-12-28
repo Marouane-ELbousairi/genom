@@ -49,30 +49,37 @@ h2 { border-bottom: 2px solid #2c9a8a33; padding-bottom: .25rem; }
   border-radius: 8px; padding: .6rem .8rem; }
 
 [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] style), [data-testid="stElementContainer"]:has(style) {display: none !important;}
-/* ---- Mise en page compacte : tout remonté au maximum, onglets et barre latérale FIXES ---- */
-[data-testid="stHeader"], [data-testid="stSidebarCollapseButton"], [data-testid="stExpandSidebarButton"],
-[data-testid="stSidebarCollapsedControl"] {display: none !important;}
-[data-testid="stMainBlockContainer"], .block-container {padding-top: 0 !important; margin-top: 0.4rem !important;}
-[data-testid="stSidebarHeader"] {display: none !important;}
-[data-testid="stSidebarContent"] {padding-top: 0.6rem !important;}
+/* ---- Mise en page compacte : tout remonté au maximum ; barre de langue et onglets FIXES en haut ---- */
+/* l'en-tête Streamlit ne prend plus de place ni ne bloque les clics, mais le bouton « ouvrir/fermer la barre latérale » reste */
+[data-testid="stHeader"] {height: 0 !important; min-height: 0 !important; background: transparent !important; pointer-events: none;}
+[data-testid="stHeader"] * {pointer-events: auto;}
+/* la barre d'outils (GitHub, Fork, menu) est invisible, sauf le bouton qui rouvre la barre latérale */
+[data-testid="stToolbar"] {visibility: hidden !important;}
+[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"], [data-testid="stSidebarCollapsedControl"] * {visibility: visible !important;}
+[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] {position: fixed !important; top: 0.45rem; left: 0.6rem; z-index: 1004;}
+[data-testid="stSidebar"] {z-index: 1003 !important;}
+[data-testid="stSidebarHeader"] {padding: 0.5rem 0.8rem 0 0.8rem !important; min-height: 0 !important; height: auto !important;}
+[data-testid="stSidebarContent"] {padding-top: 0 !important;}
 [data-testid="stSidebarUserContent"] {padding-top: 0.2rem !important;}
 [data-testid="stSidebar"] h1 {font-size: 1.35rem !important; padding: 0 0 .3rem 0 !important; margin: 0 !important;}
-/* sélecteur de langue : tout en haut de la barre latérale (fixe) */
-.st-key-lang {margin-bottom: 0.2rem;}
+[data-testid="stMainBlockContainer"], .block-container {padding-top: 0 !important; margin-top: 3rem !important;}
+/* bouton de langue : barre fixe tout en haut du site, alignée à droite */
+.st-key-lang {position: fixed; top: 0; left: 0; right: 0; width: 100% !important; box-sizing: border-box; height: 2.6rem; z-index: 1002; display: flex; align-items: center;
+  justify-content: flex-end; padding: 0 1.6rem; background: rgba(247, 251, 253, 0.97); border-bottom: 1px solid #d3e0ea;}
+.st-key-lang > div {width: auto !important;}
 .st-key-lang [role="radiogroup"] {gap: 1rem;}
 [data-testid="stTabs"] [role="tab"] {padding-left: 0.6rem !important; padding-right: 0.6rem !important;}
 [data-testid="stTabs"] [role="tab"] p {font-size: 0.88rem !important;}
-/* barre des 10 onglets : collée en haut de la fenêtre, toujours visible au défilement */
-[data-testid="stTabs"] [role="tablist"] {position: sticky !important; top: 0; z-index: 1001; gap: 0.1rem;
+/* barre des 10 onglets : collée sous la barre de langue, toujours visible au défilement */
+[data-testid="stTabs"] [role="tablist"] {position: sticky !important; top: 2.6rem; z-index: 1001; gap: 0.1rem;
   background: rgba(247, 251, 253, 0.97); border-bottom: 1px solid #d3e0ea; margin-top: 0;}
 </style>""", unsafe_allow_html=True)
 
 # Masque la barre d'outils (icône GitHub / Fork / menu) et le badge « Hosted with Streamlit » pour les visiteurs.
 st.markdown("""<style>
-[data-testid="stToolbar"], [data-testid="stMainMenu"], [data-testid="stToolbarActions"], [data-testid="stDecoration"],
+[data-testid="stMainMenu"], [data-testid="stToolbarActions"], [data-testid="stDecoration"],
 [data-testid="stStatusWidget"], .stAppDeployButton, #MainMenu, footer,
 a[href*="github.com"][class*="viewerBadge"], [class*="viewerBadge"], [class*="_profileContainer"] {display: none !important; visibility: hidden !important;}
-header[data-testid="stHeader"] {background: transparent;}
 </style>""", unsafe_allow_html=True)
 
 # ------------------------------------------------------------------ langue (EN par défaut, FR au choix)
@@ -80,7 +87,8 @@ LANGS = {"en": "English", "fr": "Français"}
 if "lang" not in st.session_state:
     _q = st.query_params.get("lang", "en")
     st.session_state["lang"] = _q if _q in LANGS else "en"
-LANG = st.sidebar.radio("Langue / Language", list(LANGS), format_func=LANGS.get, horizontal=True, key="lang")
+LANG = st.radio("Langue / Language", list(LANGS), format_func=LANGS.get, horizontal=True, key="lang",
+                label_visibility="collapsed")
 st.query_params["lang"] = LANG
 
 
