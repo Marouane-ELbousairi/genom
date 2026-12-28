@@ -297,6 +297,8 @@ st.sidebar.title(_("🧬 Explorateur de gènes", "🧬 Gene explorer"))
 default = all_genes.index("KDM6A") if "KDM6A" in all_genes else 0
 gene = st.sidebar.selectbox(_("Gène", "Gene"), all_genes, index=default)
 st.sidebar.caption(_("Exemples : ", "Examples: ") + "XIST, KDM6A, KDM5C, DDX3X, ESR1, AR, PGR, GREB1, PLVAP")
+st.sidebar.link_button(_("📖 Guide d'utilisation complet (FR)", "📖 Complete user guide (in French)"),
+                       "app/static/guide-utilisateur.html", width="stretch")
 if fcg is not None and gene in set(fcg.gene):
     row = fcg[fcg.gene == gene]
     st.sidebar.markdown(_("**Facteur dominant (FCG souris)**", "**Dominant factor (mouse FCG)**"))

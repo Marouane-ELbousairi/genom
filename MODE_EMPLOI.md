@@ -1,3 +1,5 @@
+> **Ce document est remplacé par [`GUIDE_UTILISATEUR.md`](GUIDE_UTILISATEUR.md)** (plus complet : 10 onglets, tous les tableaux et graphiques, sens biologique, glossaire).
+
 # Mode d'emploi du site — de A à Z
 
 Ce document explique **comment se servir du site**, sans aucune connaissance en informatique

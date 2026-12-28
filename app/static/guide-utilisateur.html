@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide d'utilisation complet — Explorateur « Sexe · Hormones · Chromosomes »</title><style>
+:root{--ink:#14222e;--muted:#52606d;--line:#d6e2ea;--accent:#1b6f8a;--accent2:#2c9a8a;--bg:#f3f8fb;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:16px/1.65 "Source Sans 3",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+ background:linear-gradient(135deg,#f3f8fb,#e9f1f7 55%,#eef6f4) fixed}
+.layout{display:flex;gap:28px;max-width:1280px;margin:0 auto;padding:24px}
+nav.toc{position:sticky;top:16px;align-self:flex-start;width:290px;flex:none;max-height:calc(100vh - 32px);overflow:auto;
+ background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14px}
+nav.toc p{margin:0 0 8px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+nav.toc ul{list-style:none;margin:0;padding:0}nav.toc ul ul{padding-left:14px;margin:2px 0 6px}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:3px 0}nav.toc a:hover{color:var(--accent)}
+main{flex:1;min-width:0;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:14px;padding:34px 44px 48px;
+ box-shadow:0 6px 24px rgba(27,111,138,.08)}
+h1{font-size:2rem;line-height:1.2;color:#12384a;margin:0 0 .4rem}
+h2{font-size:1.55rem;color:#12384a;border-bottom:2px solid #2c9a8a55;padding-bottom:.3rem;margin-top:2.6rem}
+h3{font-size:1.25rem;color:var(--accent);margin-top:2rem}h4{font-size:1.05rem;color:#12384a;margin-top:1.5rem}
+a{color:var(--accent)}code{background:#eaf2f7;border-radius:4px;padding:1px 5px;font-size:.92em}
+blockquote{margin:1.2rem 0;padding:.7rem 1.1rem;border-left:4px solid var(--accent2);background:#f0f8f7;border-radius:0 8px 8px 0}
+blockquote p{margin:.3rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}
+th{background:#e4eef5;color:#12384a}tr:nth-child(even) td{background:#f8fbfd}
+hr{border:0;border-top:1px solid var(--line);margin:2rem 0}em{color:#33444f}
+.btn{display:inline-block;margin:0 0 14px;padding:6px 12px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);
+ text-decoration:none;font-size:13px}
+@media(max-width:900px){.layout{display:block;padding:12px}nav.toc{position:static;width:auto;max-height:none;margin-bottom:14px}main{padding:20px 18px}}
+@media print{body{background:#fff}nav.toc,.btn{display:none}.layout{display:block;padding:0}main{border:0;box-shadow:0;padding:0}
+ h2{page-break-after:avoid}table{page-break-inside:avoid;display:table}}
+</style></head>
+<body><div class="layout">
+<nav class="toc"><p>Sommaire</p><ul><li><a href="#1-a-quoi-sert-la-plateforme">1. À quoi sert la plateforme ?</a><ul><li><a href="#la-question-de-recherche">La question de recherche</a></li><li><a href="#lidee-en-une-image">L'idée en une image</a></li><li><a href="#comment-lutiliser-en-trois-gestes">Comment l'utiliser en trois gestes</a></li></ul></li><li><a href="#2-le-vocabulaire-de-base-en-15-mots">2. Le vocabulaire de base (en 15 mots)</a><ul><li><a href="#comment-lire-un-log2fc--mini-tableau-de-conversion">Comment lire un log2FC : mini-tableau de conversion</a></li></ul></li><li><a href="#3-dou-viennent-les-donnees">3. D'où viennent les données ?</a><ul><li><a href="#la-souris--four-core-genotypes--fcg--pourquoi-elle-est-essentielle">La souris « Four Core Genotypes » (FCG) : pourquoi elle est essentielle</a></li></ul></li><li><a href="#4-le-haut-de-la-page-et-la-barre-de-gauche">4. Le haut de la page et la barre de gauche</a><ul><li><a href="#la-barre-de-langue-en-haut-a-droite">La barre de langue (en haut à droite)</a></li><li><a href="#les-10-onglets-sous-la-barre-de-langue">Les 10 onglets (sous la barre de langue)</a></li><li><a href="#la-barre-de-gauche">La barre de gauche</a></li></ul></li><li><a href="#5-les-10-onglets-un-par-un">5. Les 10 onglets, un par un</a><ul><li><a href="#onglet-1--vue-densemble">Onglet 1 — Vue d'ensemble</a></li><li><a href="#onglet-2--integration--maladie">Onglet 2 — Intégration &amp; maladie</a></li><li><a href="#onglet-3--sexe-humain">Onglet 3 — Sexe (humain)</a></li><li><a href="#onglet-4--hormones">Onglet 4 — Hormones</a></li><li><a href="#onglet-5--chromosomes">Onglet 5 — Chromosomes</a></li><li><a href="#onglet-6--hormone--chromosome">Onglet 6 — Hormone × chromosome</a></li><li><a href="#onglet-7--reseau">Onglet 7 — Réseau</a></li><li><a href="#onglet-8--ia-explicable">Onglet 8 — IA explicable</a></li><li><a href="#onglet-9--cvae-contrefactuel">Onglet 9 — CVAE contrefactuel</a></li><li><a href="#onglet-10--enrichissements">Onglet 10 — Enrichissements</a></li></ul></li><li><a href="#6-trois-parcours-guides">6. Trois parcours guidés</a><ul><li><a href="#parcours-a---un-gene-classique-du-chromosome-x--xist">Parcours A — « Un gène classique du chromosome X : XIST »</a></li><li><a href="#parcours-b---un-gene-plutot-hormonal--esr1-ou-greb1">Parcours B — « Un gène plutôt hormonal : ESR1 ou GREB1 »</a></li><li><a href="#parcours-c---un-gene-lie-a-la-maladie--plvap">Parcours C — « Un gène lié à la maladie : PLVAP »</a></li></ul></li><li><a href="#7-les-resultats-principaux-de-letude">7. Les résultats principaux de l'étude</a></li><li><a href="#8-ce-que-la-plateforme-ne-permet-pas-de-conclure">8. Ce que la plateforme ne permet PAS de conclure</a></li><li><a href="#9-questions-frequentes">9. Questions fréquentes</a></li><li><a href="#10-glossaire">10. Glossaire</a></li></ul></nav>
+<main><a class="btn" href="javascript:window.print()">🖨 Imprimer / enregistrer en PDF</a>
+<h1 id="guide-dutilisation-complet--explorateur--sexe--hormones--chromosomes">Guide d'utilisation complet — Explorateur « Sexe · Hormones · Chromosomes »</h1>
+<p><em>Un mode d'emploi détaillé, en français, pour comprendre chaque onglet, chaque graphique et chaque tableau de la plateforme, avec la signification biologique de ce que l'on voit. Aucune formation en bioinformatique n'est nécessaire.</em></p>
+<hr />
+<h2 id="1-a-quoi-sert-la-plateforme">1. À quoi sert la plateforme ?</h2>
+<h3 id="la-question-de-recherche">La question de recherche</h3>
+<p>Les hommes et les femmes n'expriment pas exactement les mêmes gènes, y compris dans le cœur et les artères. Cette différence peut venir de <strong>deux causes</strong> :</p>
+<ul>
+<li>les <strong>hormones</strong> (œstrogènes, testostérone…) : ce sont des messagers chimiques qui allument ou éteignent des gènes ;</li>
+<li>les <strong>chromosomes sexuels</strong> : les femmes ont en général deux chromosomes X (<strong>XX</strong>), les hommes un X et un Y (<strong>XY</strong>). Avoir un ou deux X, ou un Y, change directement l'activité de certains gènes, <strong>indépendamment des hormones</strong>.</li>
+</ul>
+<p><strong>La question centrale de la plateforme :</strong> <em>pour un gène donné, quelle part de la différence entre sexes vient des hormones, quelle part vient des chromosomes, et est-ce que les deux se combinent ?</em> Et en plus : <em>ces gènes sont-ils liés à une maladie comme l'athérosclérose (plaques dans les artères) ?</em></p>
+<h3 id="lidee-en-une-image">L'idée en une image</h3>
+<p>Imaginez que chaque gène est une <strong>lampe</strong> dont l'intensité est l'« expression » du gène.</p>
+<ul>
+<li>L'<strong>interrupteur hormonal</strong> : la lampe s'allume plus fort quand il y a de l'œstradiol, par exemple.</li>
+<li>L'<strong>interrupteur chromosomique</strong> : la lampe est plus forte chez XX que chez XY, même sans hormone.</li>
+<li>Parfois les deux interrupteurs sont <strong>reliés</strong> (on parle d'<strong>interaction</strong>) : l'effet de l'un dépend de l'autre.</li>
+</ul>
+<p>La plateforme montre, gène par gène, <strong>quel interrupteur bouge la lampe</strong>, à partir de neuf jeux de données publics réels.</p>
+<h3 id="comment-lutiliser-en-trois-gestes">Comment l'utiliser en trois gestes</h3>
+<ol>
+<li>Choisissez un <strong>gène</strong> dans le menu de gauche (par exemple <code>XIST</code>).</li>
+<li>Parcourez les <strong>onglets</strong> : chacun montre ce gène sous un angle différent.</li>
+<li>Lisez la <strong>synthèse</strong> (onglet 1) et les <strong>encadrés « comment lire »</strong> : ils disent ce que le résultat signifie.</li>
+</ol>
+<blockquote>
+<p><strong>Important :</strong> la plateforme montre des <strong>associations observées</strong>, jamais des preuves de cause à effet. Elle sert à formuler des hypothèses, pas à les démontrer.</p>
+</blockquote>
+<hr />
+<h2 id="2-le-vocabulaire-de-base-en-15-mots">2. Le vocabulaire de base (en 15 mots)</h2>
+<table>
+<thead>
+<tr>
+<th>Mot</th>
+<th>Explication simple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gène</strong></td>
+<td>Une « recette » dans l'ADN. Chaque gène a un nom court, en majuscules : <code>XIST</code>, <code>ESR1</code>…</td>
+</tr>
+<tr>
+<td><strong>Expression</strong></td>
+<td>Le niveau d'activité d'un gène : combien de « copies de la recette » la cellule fabrique. Mesurée par séquençage (RNA-seq) ou puces à ADN.</td>
+</tr>
+<tr>
+<td><strong>log2FC</strong> (« logFC »)</td>
+<td><strong>La taille de la différence</strong> entre deux groupes, sur une échelle logarithmique. <code>0</code> = aucune différence. <code>+1</code> = <strong>2 fois plus</strong> dans le premier groupe. <code>−1</code> = 2 fois moins. <code>+0,5</code> ≈ 41 % de plus. <code>+0,25</code> ≈ 19 % de plus.</td>
+</tr>
+<tr>
+<td><strong>padj</strong> (p ajusté)</td>
+<td><strong>La fiabilité statistique</strong> : la probabilité que la différence soit due au hasard, corrigée du fait qu'on teste des milliers de gènes à la fois. <strong>Plus c'est petit, plus c'est fiable.</strong> Seuil de l'étude : <code>padj &lt; 0,05</code>.</td>
+</tr>
+<tr>
+<td><strong>Significatif</strong></td>
+<td>Un résultat qui passe <strong>les deux</strong> filtres de l'étude : <code>padj &lt; 0,05</code> <strong>et</strong> différence d'au moins <code>0,25</code> en log2FC (≈ 19 %).</td>
+</tr>
+<tr>
+<td><strong>Intervalle de confiance (IC 95 %)</strong></td>
+<td>Le trait horizontal autour d'un point : la plage où se trouve très probablement la vraie valeur. Si le trait <strong>traverse le 0</strong>, on ne peut pas affirmer qu'il y a une différence.</td>
+</tr>
+<tr>
+<td><strong>XX / XY / XXY / X0</strong></td>
+<td>Les combinaisons de chromosomes sexuels (caryotypes). XX = typiquement femme, XY = typiquement homme, XXY = syndrome de Klinefelter, X0 = syndrome de Turner.</td>
+</tr>
+<tr>
+<td><strong>Inactivation du X</strong></td>
+<td>Chez les XX, l'un des deux X est « mis en veille » pour que les femmes n'aient pas le double de produits des gènes du X. Le gène <strong>XIST</strong> fabrique l'ARN qui éteint ce X.</td>
+</tr>
+<tr>
+<td><strong>Gène « échappeur »</strong></td>
+<td>Un gène du X qui <strong>échappe</strong> à cette mise en veille : il reste actif sur les deux X, donc plus exprimé chez XX que chez XY (ex. <code>KDM6A</code>, <code>KDM5C</code>, <code>DDX3X</code>).</td>
+</tr>
+<tr>
+<td><strong>Œstradiol (E2)</strong></td>
+<td>La principale hormone « féminine » (un œstrogène). Agit surtout via les récepteurs <code>ESR1</code>/<code>ESR2</code>.</td>
+</tr>
+<tr>
+<td><strong>Androgènes</strong></td>
+<td>Hormones « masculines » : testostérone, DHT, R1881 (un androgène de synthèse). Agissent surtout via le récepteur <code>AR</code>.</td>
+</tr>
+<tr>
+<td><strong>Récepteur hormonal</strong></td>
+<td>La « serrure » à laquelle l'hormone se fixe pour agir : <code>ESR1</code>, <code>ESR2</code>, <code>GPER1</code> (œstrogènes), <code>AR</code> (androgènes), <code>PGR</code> (progestérone).</td>
+</tr>
+<tr>
+<td><strong>Orthologue</strong></td>
+<td>Le gène équivalent chez une autre espèce. Le gène <code>Ar</code> de la souris correspond au gène <code>AR</code> humain.</td>
+</tr>
+<tr>
+<td><strong>Plaque d'athérosclérose</strong></td>
+<td>Dépôt de graisse et de cellules qui rétrécit une artère. C'est la maladie étudiée ici.</td>
+</tr>
+<tr>
+<td><strong>Association vs cause</strong></td>
+<td>« Deux choses vont ensemble » n'est <strong>pas</strong> « l'une provoque l'autre ». La plateforme montre des associations.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="comment-lire-un-log2fc--mini-tableau-de-conversion">Comment lire un log2FC : mini-tableau de conversion</h3>
+<table>
+<thead>
+<tr>
+<th>log2FC</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>identique</td>
+</tr>
+<tr>
+<td><code>+0,25</code> / <code>−0,25</code></td>
+<td>≈ 19 % de plus / de moins (le seuil minimal de l'étude)</td>
+</tr>
+<tr>
+<td><code>+1</code> / <code>−1</code></td>
+<td>2 fois plus / 2 fois moins</td>
+</tr>
+<tr>
+<td><code>+2</code> / <code>−2</code></td>
+<td>4 fois plus / 4 fois moins</td>
+</tr>
+<tr>
+<td><code>+4,5</code> / <code>−4,5</code></td>
+<td>≈ 23 fois plus / moins (ordre de grandeur des gènes du chromosome Y entre XX et XY)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-dou-viennent-les-donnees">3. D'où viennent les données ?</h2>
+<p>Tout provient de <strong>bases de données publiques</strong> (GEO, GTEx). Aucune donnée n'a été inventée.</p>
+<table>
+<thead>
+<tr>
+<th>Jeu de données</th>
+<th>Ce que c'est</th>
+<th>Rôle dans l'étude</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GTEx v8</strong></td>
+<td>2 196 échantillons de <strong>personnes décédées</strong>, 5 tissus cardiovasculaires : ventricule gauche, appendice auriculaire (oreillette), aorte, artère coronaire, artère tibiale</td>
+<td><strong>La référence humaine</strong> : y a-t-il une différence femmes/hommes dans un vrai tissu ?</td>
+</tr>
+<tr>
+<td><strong>GSE212695</strong></td>
+<td>Cœurs humains sains (20 échantillons, 7 donneurs), plusieurs cavités cardiaques</td>
+<td>Différence de sexe, confirmation</td>
+</tr>
+<tr>
+<td><strong>GSE193817</strong></td>
+<td>Cellules musculaires lisses de l'aorte, <strong>151 donneurs</strong></td>
+<td>Différence de sexe dans un type cellulaire précis</td>
+</tr>
+<tr>
+<td><strong>GSE43292</strong></td>
+<td><strong>Plaques carotidiennes vs tissu sain</strong> du même patient (32 patients : 6 femmes, 26 hommes)</td>
+<td>L'effet de la <strong>maladie</strong> et sa différence selon le sexe</td>
+</tr>
+<tr>
+<td><strong>GSE287081</strong></td>
+<td>Cellules endothéliales d'aorte où l'on <strong>surexprime</strong> <code>PLVAP</code> ou <code>FAM110D</code> (deux gènes liés à l'athérosclérose)</td>
+<td>Quels gènes ces facteurs de maladie dérèglent-ils ?</td>
+</tr>
+<tr>
+<td><strong>GSE171709</strong></td>
+<td>Œstradiol sur des progéniteurs de cellules endothéliales et musculaires lisses</td>
+<td>Réponse hormonale dans les cellules de la paroi des artères</td>
+</tr>
+<tr>
+<td><strong>GSE115112</strong></td>
+<td>Œstradiol (6 h et 24 h) sur des organoïdes de sein</td>
+<td><strong>Contrôle positif</strong> : la réponse à l'œstradiol y est bien connue</td>
+</tr>
+<tr>
+<td><strong>GSE86457</strong></td>
+<td>Androgènes (DHT, testostérone, R1881) sur des cellules souches neurales</td>
+<td>Réponse aux androgènes</td>
+</tr>
+<tr>
+<td><strong>GSE145079</strong></td>
+<td>Cellules souches pluripotentes <strong>isogéniques</strong> (mêmes gènes, seuls les chromosomes sexuels changent) : XX, XY, XXY, X0</td>
+<td><strong>L'effet des chromosomes seuls</strong>, sans hormones</td>
+</tr>
+<tr>
+<td><strong>GSE176033</strong></td>
+<td><strong>Souris « Four Core Genotypes »</strong> (4 génotypes), foie et tissu adipeux, traitées par rien / testostérone / œstradiol</td>
+<td><strong>Séparer expérimentalement</strong> chromosomes, gonades et hormones</td>
+</tr>
+<tr>
+<td><strong>ENCODE</strong></td>
+<td>ChIP-seq d'ESR1</td>
+<td>Où le récepteur aux œstrogènes se fixe sur l'ADN</td>
+</tr>
+</tbody>
+</table>
+<h3 id="la-souris--four-core-genotypes--fcg--pourquoi-elle-est-essentielle">La souris « Four Core Genotypes » (FCG) : pourquoi elle est essentielle</h3>
+<p>Chez l'humain, XX va presque toujours avec un environnement hormonal féminin : impossible de séparer les deux effets. Chez cette souris, on a <strong>dissocié</strong> :</p>
+<ul>
+<li>le <strong>chromosome</strong> (XX ou XY) ;</li>
+<li>la <strong>gonade</strong> (ovaires ou testicules, grâce au gène <code>Sry</code>) ;</li>
+<li>l'<strong>hormone</strong> (rien, testostérone, œstradiol, ajoutée à la main).</li>
+</ul>
+<p>On obtient 4 génotypes (XX, XXSry, XY-, XY-Sry) × 3 traitements, avec 4 à 5 souris par case. C'est le <strong>seul</strong> jeu de données qui permet de répondre à la question centrale, et il ne contient que <strong>deux tissus</strong> (foie et tissu adipeux).</p>
+<hr />
+<h2 id="4-le-haut-de-la-page-et-la-barre-de-gauche">4. Le haut de la page et la barre de gauche</h2>
+<h3 id="la-barre-de-langue-en-haut-a-droite">La barre de langue (en haut à droite)</h3>
+<p>Deux boutons : <strong>English</strong> et <strong>Français</strong>. L'anglais est la langue par défaut. Le choix s'applique à tout le site. On peut aussi ouvrir directement le site en français avec <code>?lang=fr</code> à la fin de l'adresse.</p>
+<h3 id="les-10-onglets-sous-la-barre-de-langue">Les 10 onglets (sous la barre de langue)</h3>
+<p>Ils restent <strong>fixes</strong> en haut quand vous défilez. Sur un petit écran, faites défiler la barre d'onglets horizontalement.</p>
+<h3 id="la-barre-de-gauche">La barre de gauche</h3>
+<ul>
+<li><strong>Gène</strong> : le menu déroulant. <strong>Tout le site dépend de ce choix.</strong> Vous pouvez taper quelques lettres pour chercher. Les noms de gènes sont des symboles officiels humains, en majuscules (<code>XIST</code>, pas <code>xist</code>). Environ 29 600 gènes sont proposés ; tous n'ont pas de données dans tous les onglets (voir « Couverture des données » plus bas).</li>
+<li><strong>Exemples</strong> : des gènes bien documentés pour tester : <code>XIST</code>, <code>KDM6A</code>, <code>KDM5C</code>, <code>DDX3X</code>, <code>ESR1</code>, <code>AR</code>, <code>PGR</code>, <code>GREB1</code>, <code>PLVAP</code>.</li>
+<li><strong>Facteur dominant (FCG souris)</strong> : n'apparaît que si le gène existe dans le modèle de souris. Un mot par tissu qui résume <strong>ce qui explique le mieux</strong> l'expression chez la souris :</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Mot</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hormone</code></td>
+<td>ce sont les <strong>hormones</strong> qui commandent ce gène (le cas le plus fréquent)</td>
+</tr>
+<tr>
+<td><code>gonad</code></td>
+<td>c'est l'<strong>origine gonadique</strong> (ovaires ou testicules)</td>
+</tr>
+<tr>
+<td><code>chrom</code></td>
+<td>c'est le <strong>chromosome</strong> XX / XY</td>
+</tr>
+<tr>
+<td><code>interaction</code></td>
+<td>hormone et chromosome <strong>se combinent</strong></td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>aucun effet assez net pour conclure (<strong>c'est le cas de la majorité des gènes, c'est normal</strong>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Le bouton <strong>« « »</strong> (flèche en haut de la barre) replie la barre latérale ; la flèche <strong>« » »</strong> en haut à gauche la rouvre.</li>
+</ul>
+<hr />
+<h2 id="5-les-10-onglets-un-par-un">5. Les 10 onglets, un par un</h2>
+<blockquote>
+<p><strong>Un conseil général.</strong> Chaque onglet répond à une sous-question. Si un onglet est vide pour votre gène, ce n'est pas une erreur : chaque source ne couvre qu'une partie des gènes. Un message vous explique pourquoi.</p>
+</blockquote>
+<hr />
+<h3 id="onglet-1--vue-densemble">Onglet 1 — Vue d'ensemble</h3>
+<p><strong>À quoi il sert :</strong> la réponse en un coup d'œil pour le gène choisi.</p>
+<h4 id="les-quatre-grandes-cartes-en-haut">Les quatre grandes cartes en haut</h4>
+<table>
+<thead>
+<tr>
+<th>Carte</th>
+<th>Ce qu'elle dit</th>
+<th>Comment l'interpréter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tissus GTEx biaisés par le sexe</strong></td>
+<td>Dans combien des <strong>5 tissus</strong> cardiovasculaires GTEx le gène diffère significativement entre femmes et hommes. Ex. <code>5 / 5</code>.</td>
+<td><code>5/5</code> = différence très robuste. <code>0/5</code> = pas de différence détectée.</td>
+</tr>
+<tr>
+<td><strong>Chromosome</strong></td>
+<td>Sur quel chromosome se trouve le gène : <strong>X</strong>, <strong>Y</strong> ou <strong>autosome</strong> (les 22 autres paires, présentes chez tout le monde).</td>
+<td>Un gène du X ou du Y peut être influencé directement par les chromosomes sexuels. Un autosome ne peut l'être que par les hormones ou des régulateurs.</td>
+</tr>
+<tr>
+<td><strong>Contrastes hormonaux significatifs</strong></td>
+<td>Combien de fois ce gène a <strong>réagi</strong> à un traitement hormonal (ou à une surexpression), parmi 13 comparaisons.</td>
+<td><code>0</code> = pas de réponse détectée. Un nombre élevé = gène sensible aux hormones.</td>
+</tr>
+<tr>
+<td><strong>P(biais sexuel) — GAT</strong></td>
+<td>La <strong>prédiction de l'intelligence artificielle</strong> (entre 0 et 1) que ce gène est biaisé par le sexe, d'après ses autres caractéristiques.</td>
+<td><code>0,80</code> = le modèle parie fortement sur un biais. C'est une <strong>aide à l'hypothèse</strong>, pas une mesure. Voir l'onglet 8.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="synthese-pour-ce-gene-donnees-humaines">« Synthèse pour ce gène (données humaines) »</h4>
+<p>Des phrases générées automatiquement à partir des tableaux humains. Elles existent pour <strong>la plupart des gènes</strong> (contrairement au modèle de souris) :</p>
+<ul>
+<li><strong>Sexe</strong> : dans combien de tissus GTEx il y a un biais, dans quel sens (« plus exprimé chez les femmes » = log2FC positif femmes − hommes) et son ampleur moyenne.</li>
+<li><strong>Hormones</strong> : combien de contrastes hormonaux répondent ; le plus fort.</li>
+<li><strong>Chromosomes (hiPSC)</strong> : combien de comparaisons de caryotype sont significatives.</li>
+<li><strong>Localisation</strong> : si le gène est sur le X ou le Y, « une composante chromosomique est plausible » ; s'il est sur un autosome, un biais passerait plutôt par les hormones ou des régulateurs du X/Y.</li>
+</ul>
+<p><strong>Sens biologique :</strong> un gène du X qui échappe à l'inactivation (comme <code>KDM6A</code>) est plus exprimé chez les femmes <strong>à cause de son dosage chromosomique</strong>, pas de leurs hormones : la synthèse le suggère (biais 5/5, aucune réponse hormonale, localisation X).</p>
+<h4 id="couverture-des-donnees--encadre-a-ouvrir">« Couverture des données » (encadré à ouvrir)</h4>
+<p>Un tableau de 8 lignes (une par source) : ✅ = ce gène a des données dans cet onglet, — = non, avec <strong>la raison</strong>. Exemples de raisons : « gène trop peu exprimé pour être testé », « pas d'orthologue souris 1:1 », « aucun lien répertorié dans le réseau ».</p>
+<p><strong>À retenir :</strong> une ligne vide n'est pas une erreur, c'est une limite des données.</p>
+<h4 id="decomposition-de-la-variance-souris-fcg--le-graphique-principal">« Décomposition de la variance (souris FCG) » (le graphique principal)</h4>
+<p>Une <strong>barre empilée par tissu</strong> (foie, tissu adipeux inguinal) qui coupe la variabilité d'expression du gène en parts :</p>
+<table>
+<thead>
+<tr>
+<th>Couleur</th>
+<th>Ce que cette part représente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>chromosome</strong></td>
+<td>la part expliquée par XX vs XY</td>
+</tr>
+<tr>
+<td><strong>hormone</strong></td>
+<td>la part expliquée par le traitement (rien / testostérone / œstradiol)</td>
+</tr>
+<tr>
+<td><strong>gonade</strong></td>
+<td>la part expliquée par l'origine ovaires / testicules</td>
+</tr>
+<tr>
+<td><strong>interaction</strong></td>
+<td>la part expliquée par la <strong>combinaison</strong> hormone × chromosome</td>
+</tr>
+<tr>
+<td><strong>résiduel</strong></td>
+<td>tout le reste : variations individuelles, bruit</td>
+</tr>
+</tbody>
+</table>
+<p>Les parts s'additionnent à 100 %. <strong>Lecture :</strong> plus un segment est grand, plus ce facteur explique les variations du gène. Un résiduel très grand signifie que le gène varie surtout pour d'autres raisons (individu, bruit).</p>
+<blockquote>
+<p><strong>Si ce graphique n'apparaît pas :</strong> un message jaune explique que le gène n'a pas d'orthologue souris 1:1 exprimé dans les deux tissus. Seuls <strong>4 027 gènes</strong> (sur 9 917 mesurés chez la souris) sont couverts. Essayez <code>ESR1</code>, <code>AR</code> ou <code>DDX3X</code> pour un exemple complet.</p>
+</blockquote>
+<p><strong>Exemple à essayer :</strong> <code>XIST</code>. Vous verrez <code>5 / 5</code>, chromosome X : c'est le gène qui éteint un des deux X chez les femmes, donc il est massivement plus actif chez elles. C'est le meilleur test pour vérifier que tout fonctionne.</p>
+<hr />
+<h3 id="onglet-2--integration--maladie">Onglet 2 — Intégration &amp; maladie</h3>
+<p><strong>À quoi il sert :</strong> rassembler <strong>sur une seule page</strong> ce que les autres onglets montrent séparément : sexe, hormones, chromosomes et <strong>maladie</strong>. C'est l'onglet de la <strong>synthèse biologique</strong>.</p>
+<h4 id="partie-1---votre-gene--les-axes-cote-a-cote">Partie 1 : « Votre gène : les axes côte à côte »</h4>
+<p>Quatre petites cartes, une par axe, avec un symbole :</p>
+<table>
+<thead>
+<tr>
+<th>Symbole</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟢</td>
+<td>effet <strong>significatif</strong> (avec le nombre de contrastes significatifs, et le plus fort)</td>
+</tr>
+<tr>
+<td>➖</td>
+<td>le gène a été <strong>testé</strong> mais <strong>ne bouge pas</strong> (c'est une information, pas un oubli)</td>
+</tr>
+<tr>
+<td>⚪</td>
+<td>gène <strong>non mesuré</strong> dans cet axe</td>
+</tr>
+</tbody>
+</table>
+<p>Les axes :</p>
+<ul>
+<li><strong>Sexe (F − H)</strong> : différence femmes − hommes dans les données humaines.</li>
+<li><strong>Hormones</strong> : réponse à l'œstradiol ou aux androgènes.</li>
+<li><strong>Chromosomes (hiPSC)</strong> : différence entre caryotypes XX, XY, XXY.</li>
+<li><strong>Maladie (athérosclérose)</strong> : le gène change-t-il dans la plaque par rapport au tissu sain ?</li>
+</ul>
+<p>Deux lignes en dessous :</p>
+<ul>
+<li><strong>Sexe × maladie</strong> : la <strong>réponse à la plaque diffère-t-elle</strong> entre femmes et hommes ? (c'est la vraie question « maladie et sexe »).</li>
+<li><strong>Gènes de maladie (surexpression)</strong> : le gène est-il dérégulé quand on surexprime <code>PLVAP</code> ou <code>FAM110D</code> ?</li>
+</ul>
+<h4 id="le-graphique--tous-les-effets-humains-mesures">Le graphique « tous les effets humains mesurés »</h4>
+<p>Un graphique en <strong>points avec barres d'erreur</strong> (« forest plot ») :</p>
+<ul>
+<li><strong>une ligne = une comparaison</strong> (par exemple « GTEx aorte · femmes vs hommes ») ;</li>
+<li>le <strong>point</strong> = la taille de l'effet (log2FC) ; la <strong>barre</strong> = l'intervalle de confiance à 95 % ;</li>
+<li>la <strong>ligne verticale pointillée</strong> = l'absence d'effet (0) ;</li>
+<li><strong>couleur</strong> = l'axe (sexe, hormone, chromosome, maladie…) ;</li>
+<li><strong>losange plein</strong> = significatif ; <strong>cercle vide</strong> = non significatif.</li>
+</ul>
+<p><strong>Comment lire :</strong> si la barre <strong>traverse la ligne du 0</strong>, la différence n'est pas démontrée. Si plusieurs lignes d'un même axe vont dans le même sens, le résultat est <strong>cohérent</strong>.</p>
+<p><strong>Sens des signes :</strong> sexe → positif = plus exprimé chez les <strong>femmes</strong> ; hormone → positif = le gène <strong>monte</strong> après le traitement ; chromosomes → lu dans le sens du nom (« XY vs XX » positif = plus haut chez XY) ; maladie → positif = plus haut <strong>dans la plaque</strong>.</p>
+<h4 id="message--convergence----divergence">Message « Convergence » / « Divergence »</h4>
+<p>S'il y a un biais de sexe significatif <strong>et</strong> une réponse significative à l'œstradiol, la plateforme compare les <strong>sens</strong> : <em>convergence</em> = l'œstradiol pousse le gène dans le même sens que la différence femmes − hommes (hypothèse : le biais pourrait être hormonal) ; <em>divergence</em> = sens opposé.</p>
+<h4 id="partie-2---lensemble-des-genes--ces-axes-se-recoupent-ils">Partie 2 : « L'ensemble des gènes : ces axes se recoupent-ils ? »</h4>
+<p><strong>Premier tableau : combien de gènes par axe</strong></p>
+<table>
+<thead>
+<tr>
+<th>Axe</th>
+<th>Gènes significatifs</th>
+<th>Gènes testés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biaisé par le sexe (≥ 2 tissus GTEx)</td>
+<td>187</td>
+<td>17 660</td>
+</tr>
+<tr>
+<td>Répond à l'œstradiol</td>
+<td>27</td>
+<td>15 940</td>
+</tr>
+<tr>
+<td>Répond aux androgènes</td>
+<td>1</td>
+<td>13 150</td>
+</tr>
+<tr>
+<td>Diffère selon le caryotype (hiPSC)</td>
+<td>15</td>
+<td>13 893</td>
+</tr>
+<tr>
+<td>Change dans la plaque (vs tissu intact)</td>
+<td>3 782</td>
+<td>13 880</td>
+</tr>
+<tr>
+<td>Réponse à la plaque différente F/H</td>
+<td>0</td>
+<td>13 880</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Deuxième tableau : les recoupements.</strong> Question : <em>les gènes de deux listes sont-ils les mêmes plus souvent que par hasard ?</em></p>
+<table>
+<thead>
+<tr>
+<th>Colonne</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>en commun</strong></td>
+<td>nombre de gènes présents dans les deux listes</td>
+</tr>
+<tr>
+<td><strong>attendu au hasard</strong></td>
+<td>combien il y en aurait si les deux listes étaient indépendantes</td>
+</tr>
+<tr>
+<td><strong>odds ratio</strong></td>
+<td>« combien de fois plus » (1 = hasard ; ≫ 1 = recoupement fort)</td>
+</tr>
+<tr>
+<td><strong>p (Fisher)</strong></td>
+<td>fiabilité du recoupement (plus petit = plus fiable)</td>
+</tr>
+<tr>
+<td><strong>lecture</strong></td>
+<td>verdict en mots : <em>recoupement net</em>, <em>indice faible</em> ou <em>pas de lien démontré</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Résultats obtenus et leur sens biologique :</strong></p>
+<ul>
+<li><strong>Sexe × caryotype : recoupement net</strong> (13 gènes en commun contre 0,1 attendu). Biologiquement : ce sont des <strong>gènes du chromosome X qui échappent à l'inactivation</strong> (et des gènes du Y). Leur différence entre sexes vient du <strong>dosage chromosomique</strong>, pas des hormones. C'est la partie « chromosome » de la réponse.</li>
+<li><strong>Sexe × œstradiol / androgènes : aucun lien démontré.</strong> Attention : les expériences hormonales sont faites <strong>in vitro</strong>, sur d'autres types de cellules (sein, cellules neurales, progéniteurs), et peu de gènes y sont significatifs. Cela <strong>ne prouve pas</strong> qu'il n'y a pas d'effet hormonal in vivo.</li>
+<li><strong>Œstradiol × plaque : indice faible</strong> (13 gènes pour 6,8 attendus, p = 0,011, non corrigé pour 8 tests). À présenter comme une <strong>piste</strong>, pas un résultat.</li>
+<li><strong>Sexe × plaque et réponse à la plaque différente F/H : aucun lien démontré.</strong> Le jeu de données n'a que <strong>6 femmes et 26 hommes</strong> : la puissance est faible. <em>L'absence de preuve n'est pas la preuve de l'absence.</em></li>
+</ul>
+<h4 id="partie-3---genes-convergents">Partie 3 : « Gènes convergents »</h4>
+<p>Un tableau des gènes qui touchent <strong>au moins 2 axes à la fois</strong> (sexe, hormone, chromosome, maladie), avec des ✅. Peu de gènes en touchent 3 ou plus. <strong>Ce sont des pistes à discuter</strong>, à vérifier ensuite en laboratoire.</p>
+<h4 id="quelles-donnees-renseignent-la-maladie---encadre">« Quelles données renseignent la maladie ? » (encadré)</h4>
+<p>Résume les jeux de données de maladie : plaque carotidienne (GSE43292), surexpression de <code>PLVAP</code>/<code>FAM110D</code> (GSE287081), œstradiol sur cellules de la paroi artérielle (GSE171709), cellules musculaires lisses aortiques (GSE193817).</p>
+<hr />
+<h3 id="onglet-3--sexe-humain">Onglet 3 — Sexe (humain)</h3>
+<p><strong>À quoi il sert :</strong> vérifier <strong>dans des données humaines</strong> si le gène diffère entre femmes et hommes, et à quel point.</p>
+<h4 id="graphique-du-haut---log2fc-femmes--hommes-ic-95">Graphique du haut : « log2FC femmes − hommes (IC 95 %) »</h4>
+<ul>
+<li><strong>une ligne = un jeu de données et une comparaison</strong> (5 tissus GTEx, cœurs sains GSE212695, cellules musculaires lisses GSE193817, plaque GSE43292) ;</li>
+<li><strong>point à droite du 0</strong> = plus exprimé chez les <strong>femmes</strong> ; <strong>à gauche</strong> = plus chez les <strong>hommes</strong> ;</li>
+<li>la <strong>barre</strong> est l'incertitude ; <strong>couleur</strong> = significatif ou non.</li>
+</ul>
+<blockquote>
+<p>Les deux lignes « plaque » (GSE43292) ne sont pas des comparaisons de sexe pures : « plaque vs intact » compare la maladie au tissu sain ; « plaque_effect_female_minus_male » demande si cette réponse diffère selon le sexe.</p>
+</blockquote>
+<p><strong>Sens biologique :</strong> si le point est <strong>loin du 0 dans les 5 tissus GTEx et dans le même sens</strong>, le biais de sexe est robuste et propre au système cardiovasculaire. S'il apparaît dans un seul tissu, il peut être spécifique de ce tissu.</p>
+<h4 id="menu--distribution-dans---boites-a-moustaches">Menu « Distribution dans » + boîtes à moustaches</h4>
+<p>Choisissez un jeu de données : le graphique montre les <strong>vraies mesures</strong>, échantillon par échantillon (« log2 expression »), séparées par sexe et colorées par condition. Une boîte = 50 % des valeurs centrales, le trait = la médiane, chaque point = un individu.</p>
+<p><strong>Comment lire :</strong> deux boîtes <strong>bien séparées</strong> = vraie différence. Des boîtes qui se chevauchent beaucoup mais une barre d'erreur « significative » = différence petite mais constante, vue grâce à un grand nombre d'échantillons.</p>
+<h4 id="tableau-du-bas">Tableau du bas</h4>
+<p>Colonnes : <code>dataset</code>, <code>contrast</code>, <code>logFC</code> (taille de l'effet), <code>t</code> (force statistique), <code>padj</code> (fiabilité), <code>significant</code> (vrai/faux).</p>
+<p><strong>Limite à savoir :</strong> pour <strong>4 des 9 jeux de données</strong>, le sexe n'était pas noté : il a été <strong>déduit</strong> à partir de l'expression de <code>XIST</code> (femme) et de gènes du chromosome Y (homme). La méthode est validée à 100 % là où la vérité existe, mais reste moins fiable pour GSE43292.</p>
+<hr />
+<h3 id="onglet-4--hormones">Onglet 4 — Hormones</h3>
+<p><strong>À quoi il sert :</strong> voir si le gène <strong>réagit aux traitements hormonaux</strong> et quels récepteurs hormonaux existent dans chaque jeu de données.</p>
+<h4 id="graphique-en-barres-horizontales---reponse-aux-hormones--surexpressions">Graphique en barres horizontales : « réponse aux hormones / surexpressions »</h4>
+<ul>
+<li>une barre = <strong>une expérience</strong> : <code>jeu de données · type cellulaire · comparaison</code> ;</li>
+<li><strong>barre vers la droite</strong> = le gène <strong>monte</strong> après traitement ; <strong>vers la gauche</strong> = il <strong>baisse</strong> ;</li>
+<li><strong>couleur</strong> = significatif ou non.</li>
+</ul>
+<p>Les noms des comparaisons se lisent ainsi :</p>
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E2_6h_vs_control</code>, <code>E2_24h_vs_control</code></td>
+<td>œstradiol 6 h / 24 h contre témoin (organoïdes de sein)</td>
+</tr>
+<tr>
+<td><code>E2_30h_vs_0h</code></td>
+<td>œstradiol pendant 30 h contre le départ (cellules endothéliales et musculaires lisses)</td>
+</tr>
+<tr>
+<td><code>DHT_10nM</code>, <code>DHT_100nM</code>, <code>R1881_1nM</code>, <code>Testo_10nM</code>, <code>Testo_100nM</code> <code>_vs_DMSO</code></td>
+<td>androgènes à différentes doses contre solvant seul (cellules souches neurales)</td>
+</tr>
+<tr>
+<td><code>oePLVAP_vs_CTL</code>, <code>oeFAM110D_vs_CTL</code></td>
+<td><strong>surexpression</strong> d'un gène de maladie contre témoin (cellules endothéliales aortiques) : ce n'est <strong>pas</strong> une hormone, mais l'effet d'un facteur de maladie</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sens biologique :</strong> un gène qui <strong>monte avec l'œstradiol dans plusieurs expériences</strong> est probablement une cible des œstrogènes (par exemple <code>GREB1</code>, un gène classique de réponse à l'œstradiol). Un gène qui ne bouge dans aucune expérience n'est <strong>pas</strong> sensible à l'hormone dans ces cellules-là.</p>
+<blockquote>
+<p><strong>Limite :</strong> l'effet de l'œstradiol dans GSE171709 est confondu avec 30 heures de culture supplémentaires. Les expériences sont faites en <strong>laboratoire sur des cellules</strong>, pas chez des personnes.</p>
+</blockquote>
+<h4 id="recepteurs-hormonaux-par-dataset--carte-de-chaleur">« Récepteurs hormonaux par dataset » (carte de chaleur)</h4>
+<p>Un tableau coloré : <strong>lignes</strong> = gènes de la machinerie hormonale ; <strong>colonnes</strong> = jeux de données ; <strong>couleur</strong> = niveau d'expression moyen (log2). Plus la couleur est <strong>claire/jaune</strong>, plus c'est exprimé.</p>
+<table>
+<thead>
+<tr>
+<th>Gène</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ESR1</code>, <code>ESR2</code>, <code>GPER1</code></td>
+<td>récepteurs des œstrogènes</td>
+</tr>
+<tr>
+<td><code>AR</code></td>
+<td>récepteur des androgènes</td>
+</tr>
+<tr>
+<td><code>PGR</code></td>
+<td>récepteur de la progestérone</td>
+</tr>
+<tr>
+<td><code>SRD5A1</code>, <code>SRD5A2</code></td>
+<td>enzymes qui transforment la testostérone en DHT (androgène plus puissant)</td>
+</tr>
+<tr>
+<td><code>CYP19A1</code></td>
+<td>l'<strong>aromatase</strong> : transforme la testostérone en œstradiol</td>
+</tr>
+<tr>
+<td><code>HSD17B1</code></td>
+<td>enzyme qui produit de l'œstradiol actif</td>
+</tr>
+<tr>
+<td><code>NCOA1</code>, <code>NCOA3</code></td>
+<td><strong>co-activateurs</strong> : protéines qui aident le récepteur à allumer les gènes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>À quoi ça sert :</strong> si un récepteur n'est <strong>pas exprimé</strong> dans un type de cellule, une hormone ne peut pas y agir : c'est un contrôle de plausibilité essentiel pour interpréter l'absence d'effet.</p>
+<hr />
+<h3 id="onglet-5--chromosomes">Onglet 5 — Chromosomes</h3>
+<p><strong>À quoi il sert :</strong> isoler l'effet des <strong>chromosomes sexuels seuls</strong>, sans hormones, grâce à des cellules souches (hiPSC) <strong>isogéniques</strong> (même ADN, seul le caryotype change).</p>
+<h4 id="graphique--dans-les-hipsc-isogeniques-log2-cpm">Graphique « dans les hiPSC isogéniques (log2 CPM) »</h4>
+<p>Un point par échantillon, regroupé par <strong>caryotype</strong> : <code>X0</code>, <code>XX</code>, <code>XY</code>, <code>XXY</code>. L'axe vertical est l'expression du gène.</p>
+<p><strong>Comment lire :</strong></p>
+<ul>
+<li>un gène <strong>sans effet chromosomique</strong> : les 4 groupes à la même hauteur ;</li>
+<li>un gène du <strong>Y</strong> (<code>DDX3Y</code>…) : présent <strong>seulement</strong> chez XY et XXY ;</li>
+<li>un gène <strong>échappeur du X</strong> (<code>KDM6A</code>, <code>XIST</code>) : plus haut chez XX et XXY que chez XY et X0 : il suit le <strong>nombre de X</strong>.</li>
+</ul>
+<blockquote>
+<p><strong>Attention : très peu d'échantillons</strong> (3 XX, 3 XY, 2 XXY, 1 X0). Le X0 (n = 1) est purement descriptif.</p>
+</blockquote>
+<h4 id="tableau--contrastes">Tableau « contrastes »</h4>
+<p>Trois comparaisons : <code>XY_vs_XX</code>, <code>XXY_vs_XX</code>, <code>XXY_vs_XY</code> avec <code>logFC</code>, <code>t</code>, <code>padj</code>, <code>significant</code>. Peu de gènes sont significatifs : c'est <strong>normal</strong>, l'effet chromosomique est limité à un petit groupe de gènes.</p>
+<h4 id="histogramme--dosage--log2xxxy--genes-du-x-vs-autosomes">Histogramme « Dosage : log2(XX/XY) — gènes du X vs autosomes »</h4>
+<p>Deux distributions superposées (gènes du X et autosomes) de la valeur <strong>log2(expression XX ÷ expression XY)</strong>. La <strong>ligne rouge</strong> = votre gène.</p>
+<p><strong>Ce que l'on observe (et le sens biologique) :</strong></p>
+<ul>
+<li>les deux distributions sont <strong>centrées sur 0</strong> (médiane −0,10 pour le X, −0,05 pour les autosomes) : cela montre que <strong>l'inactivation du X compense le dosage</strong>. Malgré deux X, les femmes n'ont pas le double d'expression pour la plupart des gènes du X ;</li>
+<li>les <strong>gènes du Y</strong> sont à ≈ −4,5 (absents chez XX) ;</li>
+<li>quelques gènes du X sont <strong>nettement à droite</strong> (plus exprimés chez XX) : ce sont les <strong>échappeurs</strong> (<code>XIST</code>, <code>PRRG3</code>, <code>CSF2RA</code>, <code>XG</code>, <code>ELF4</code>…). Le fichier en recense <strong>50 candidats</strong>.</li>
+</ul>
+<p><strong>À retenir :</strong> si la ligne rouge est loin à droite dans la distribution du X, votre gène est un échappeur : sa différence de sexe est probablement <strong>chromosomique</strong>.</p>
+<hr />
+<h3 id="onglet-6--hormone--chromosome">Onglet 6 — Hormone × chromosome</h3>
+<p><strong>À quoi il sert :</strong> c'est <strong>le cœur du projet</strong> : séparer l'effet des chromosomes, des gonades et des hormones, et chercher leur <strong>interaction</strong>, chez la souris FCG (foie et tissu adipeux).</p>
+<h4 id="graphique-dinteraction--lignes-non-paralleles--interaction">Graphique d'interaction (« lignes non parallèles = interaction »)</h4>
+<ul>
+<li><strong>axe horizontal</strong> : le traitement (<code>none</code> = rien, <code>T</code> = testostérone, <code>E2</code> = œstradiol) ;</li>
+<li><strong>axe vertical</strong> : l'expression moyenne du gène (avec barres d'erreur) ;</li>
+<li><strong>couleur</strong> : le chromosome (XX / XY) ;</li>
+<li><strong>style de ligne</strong> (plein / pointillé) : la gonade (ovaires / testicules) ;</li>
+<li><strong>deux panneaux</strong> : les deux tissus.</li>
+</ul>
+<p><strong>Comment lire — la règle d'or :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ce que vous voyez</th>
+<th>Signification biologique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lignes parallèles</strong></td>
+<td>Chaque facteur agit <strong>séparément</strong> : pas d'interaction.</td>
+</tr>
+<tr>
+<td>Toutes les lignes <strong>montent</strong> de la même façon avec <code>T</code> ou <code>E2</code></td>
+<td>Effet <strong>hormonal</strong> pur.</td>
+</tr>
+<tr>
+<td>Les lignes XX et XY sont <strong>à des hauteurs différentes mais parallèles</strong></td>
+<td>Effet <strong>chromosomique</strong> pur.</td>
+</tr>
+<tr>
+<td>Les lignes <strong>se croisent ou divergent</strong></td>
+<td><strong>Interaction</strong> : l'effet de l'hormone dépend du chromosome (ou inversement).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="tableau--f_-p_-padj_-frac_--decomposition">Tableau « F_, p_, padj_, frac_ » (décomposition)</h4>
+<p>Une ligne par tissu. Pour chacun des 4 facteurs (<code>chrom</code>, <code>hormone</code>, <code>gonad</code>, <code>interaction</code>) :</p>
+<table>
+<thead>
+<tr>
+<th>Colonne</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>padj_...</code></td>
+<td>fiabilité statistique de ce facteur (&lt; 0,05 = effet réel)</td>
+</tr>
+<tr>
+<td><code>frac_...</code></td>
+<td><strong>part de variance</strong> expliquée (0 à 1)</td>
+</tr>
+<tr>
+<td><code>frac_residual</code></td>
+<td>part non expliquée</td>
+</tr>
+<tr>
+<td><code>dominant_factor</code></td>
+<td>le facteur le plus fort (<code>none</code> si aucun n'est significatif)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="tableau--coefficients">Tableau « coefficients »</h4>
+<p>Pour ce gène : <code>coef</code> (quel effet), <code>logFC</code>, <code>padj</code>. Les coefficients se lisent par rapport à la <strong>référence : XX, ovaires, sans hormone</strong> :</p>
+<table>
+<thead>
+<tr>
+<th><code>coef</code></th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sex_chrom[XY]</code></td>
+<td>effet d'avoir <strong>XY au lieu de XX</strong></td>
+</tr>
+<tr>
+<td><code>gonad[testes]</code></td>
+<td>effet d'avoir des <strong>testicules au lieu d'ovaires</strong></td>
+</tr>
+<tr>
+<td><code>hormone[E2]</code></td>
+<td>effet de l'<strong>œstradiol</strong></td>
+</tr>
+<tr>
+<td><code>hormone[T]</code></td>
+<td>effet de la <strong>testostérone</strong></td>
+</tr>
+<tr>
+<td><code>XY:E2</code>, <code>XY:T</code></td>
+<td><strong>interactions</strong> (effet de l'hormone en plus chez XY)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Résultats globaux de l'étude (à retenir) :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tissu</th>
+<th>Gènes dominés par…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foie</td>
+<td>hormone <strong>1 951</strong> · gonade 51 · chromosome 8 · interaction 1</td>
+</tr>
+<tr>
+<td>Tissu adipeux</td>
+<td>hormone <strong>1 629</strong> · gonade 232 · chromosome 9 · interaction 6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le traitement hormonal domine largement</strong> ; la gonade vient ensuite ; le chromosome ne concerne qu'une poignée de gènes ; <strong>aucune interaction ne passe la correction multiple</strong> avec 4 à 5 animaux par groupe. Cela ne prouve pas l'absence d'interaction : elle est simplement <strong>hors de portée statistique</strong> de cette expérience.</p>
+<hr />
+<h3 id="onglet-7--reseau">Onglet 7 — Réseau</h3>
+<p><strong>À quoi il sert :</strong> voir les <strong>voisins directs</strong> du gène dans un <strong>réseau de régulation</strong> : qui le contrôle, qui il contrôle, qui lui ressemble.</p>
+<h4 id="ce-que-contient-le-reseau">Ce que contient le réseau</h4>
+<p>Un graphe de <strong>17 660 gènes</strong> et <strong>41 435 liens</strong> de trois sortes :</p>
+<table>
+<thead>
+<tr>
+<th>Couleur du trait</th>
+<th>Type de lien</th>
+<th>Sens biologique</th>
+<th>Nombre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>bleu foncé</strong></td>
+<td><code>TF_target</code></td>
+<td>un <strong>facteur de transcription</strong> (TF, protéine qui contrôle d'autres gènes) régule ce gène</td>
+<td>28 743</td>
+</tr>
+<tr>
+<td><strong>rouge</strong></td>
+<td><code>ESR1_ChIP</code></td>
+<td>le <strong>récepteur aux œstrogènes ESR1</strong> se fixe sur l'ADN près de ce gène (donnée ChIP-seq) : le gène est une <strong>cible directe probable de l'œstradiol</strong></td>
+<td>1 370</td>
+</tr>
+<tr>
+<td><strong>gris</strong></td>
+<td><code>coexpression</code></td>
+<td>les deux gènes <strong>montent et baissent ensemble</strong> dans le cœur (probablement dans les mêmes circuits)</td>
+<td>11 322</td>
+</tr>
+</tbody>
+</table>
+<h4 id="le-graphique">Le graphique</h4>
+<p>Votre gène est <strong>au centre</strong> ; ses voisins (80 au maximum) sont <strong>placés en cercle</strong>. La <strong>couleur de chaque rond</strong> indique si ce voisin est lui aussi biaisé par le sexe dans GTEx : <strong>rouge = oui</strong>, <strong>bleu = non</strong>, <strong>blanc/pâle = information inconnue</strong>.</p>
+<p><strong>Comment lire :</strong> un gène entouré de <strong>nombreux ronds rouges</strong> est probablement dans un <strong>circuit régulateur lié au sexe</strong>. Un lien rouge (ESR1) suggère que l'œstradiol peut agir directement sur ce gène.</p>
+<p>Un tableau liste ensuite les liens (<code>src</code> → <code>dst</code>, <code>etype</code>).</p>
+<blockquote>
+<p><strong>Message « Aucun lien répertorié » :</strong> ce gène n'a pas de lien connu dans les bases utilisées. Ça ne veut pas dire qu'il n'a pas de régulateurs, seulement qu'ils ne sont pas répertoriés. Essayez <code>ESR1</code>.</p>
+</blockquote>
+<hr />
+<h3 id="onglet-8--ia-explicable">Onglet 8 — IA explicable</h3>
+<p><strong>À quoi il sert :</strong> utiliser l'intelligence artificielle pour <strong>prédire quels gènes seront biaisés par le sexe</strong>, comparer des modèles, et <strong>expliquer</strong> pourquoi.</p>
+<h4 id="la-tache-donnee-a-lia-a-bien-comprendre">La tâche donnée à l'IA (à bien comprendre)</h4>
+<p><em>« À partir des réponses hormonales d'un gène, de ses effets chromosomiques, de sa place dans le réseau et de son lien avec la plaque, devine s'il est biaisé par le sexe dans le cœur et les artères. »</em></p>
+<ul>
+<li><strong>Positifs</strong> (biaisés dans ≥ 2 tissus GTEx) : <strong>172 gènes</strong> sur <strong>6 050</strong> étiquetés (soit <strong>2,8 %</strong>).</li>
+<li>Les gènes du chromosome Y sont <strong>exclus</strong> (trop faciles) et l'IA ne voit <strong>aucune</strong> variable issue du contraste de sexe GTEx (sinon elle triche : c'est la « fuite d'information »).</li>
+</ul>
+<h4 id="graphique--tableau--comparaison-des-modeles">Graphique + tableau « Comparaison des modèles »</h4>
+<p>Quatre modèles sont comparés sur les mêmes découpages de données (plusieurs essais aléatoires, appelés « graines », les points du graphique) :</p>
+<table>
+<thead>
+<tr>
+<th>Modèle</th>
+<th>Idée simple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xgb</code></td>
+<td><strong>XGBoost</strong> : un ensemble d'arbres de décision, la référence solide pour les tableaux de chiffres</td>
+</tr>
+<tr>
+<td><code>xgb_neigh</code></td>
+<td>XGBoost + la <strong>moyenne des voisins</strong> du réseau (« réseau sans réseau de neurones »)</td>
+</tr>
+<tr>
+<td><code>gcn</code></td>
+<td>réseau de neurones sur graphe (convolution)</td>
+</tr>
+<tr>
+<td><code>gat</code></td>
+<td>réseau de neurones sur graphe <strong>à attention</strong> (le plus complexe)</td>
+</tr>
+</tbody>
+</table>
+<p>Deux notes (de 0 à 1, plus c'est haut mieux c'est) :</p>
+<ul>
+<li><strong>AUROC</strong> : la capacité à <strong>classer</strong> un gène biaisé avant un gène non biaisé. <code>0,5</code> = hasard, <code>1</code> = parfait.</li>
+<li><strong>AUPRC</strong> : la <strong>précision</strong> quand on cherche les rares gènes biaisés. <strong>Son hasard n'est pas 0,5 mais la proportion de positifs : 0,028.</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Modèle</th>
+<th>AUROC</th>
+<th>AUPRC</th>
+<th>AUPRC ÷ hasard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xgb_neigh</code></td>
+<td>0,775</td>
+<td>0,111</td>
+<td>× 3,9</td>
+</tr>
+<tr>
+<td><code>gcn</code></td>
+<td>0,757</td>
+<td>0,127</td>
+<td>× 4,5</td>
+</tr>
+<tr>
+<td><code>xgb</code></td>
+<td>0,754</td>
+<td>0,110</td>
+<td>× 3,9</td>
+</tr>
+<tr>
+<td><code>gat</code></td>
+<td>0,690</td>
+<td>0,104</td>
+<td>× 3,7</td>
+</tr>
+<tr>
+<td>hasard</td>
+<td>0,500</td>
+<td>0,028</td>
+<td>× 1</td>
+</tr>
+</tbody>
+</table>
+<p><em>(moyennes sur 3 graines ; la plateforme affiche aussi les écarts-types.)</em></p>
+<h4 id="lencadre--comment-lire-ces-performances">L'encadré « Comment lire ces performances »</h4>
+<p>Il répond à deux questions fréquentes :</p>
+<ul>
+<li><strong>« L'AUPRC est faible (0,10–0,13), est-ce mauvais ? »</strong> Non : avec seulement 2,8 % de positifs, le hasard donne 0,028 ; les modèles font <strong>environ 4 fois mieux</strong>. De plus, le test ne contient qu'environ 26 gènes positifs, donc les scores sont bruités.</li>
+<li><strong>« Pourquoi le modèle sophistiqué (GAT) ne bat-il pas XGBoost ? »</strong> Peu de positifs pour beaucoup de paramètres, un réseau qui apporte peu d'information (les voisins d'un gène biaisé ne le sont que dans 9,2 % des cas, contre 2,8 % en moyenne), et sur des données tabulaires les arbres boostés restent très compétitifs. Les différences entre modèles sont <strong>du même ordre que les variations entre essais</strong> : aucune supériorité n'est démontrée.</li>
+</ul>
+<h4 id="camembert--part-de-limportance-shap-par-famille-de-facteurs">Camembert « Part de l'importance SHAP par famille de facteurs »</h4>
+<p><strong>SHAP</strong> est une méthode qui mesure <strong>combien chaque variable pèse</strong> dans les décisions du modèle. Le camembert regroupe les variables par famille :</p>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Part</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>athérosclérose</strong></td>
+<td>67 %</td>
+<td>effets de la plaque / des gènes de maladie</td>
+</tr>
+<tr>
+<td><strong>génomique</strong></td>
+<td>18 %</td>
+<td>propriétés du gène (surtout son niveau d'expression moyen)</td>
+</tr>
+<tr>
+<td><strong>hormone</strong></td>
+<td>11 %</td>
+<td>réponses aux hormones</td>
+</tr>
+<tr>
+<td><strong>chromosome</strong></td>
+<td>2 %</td>
+<td>effets des caryotypes, dosage du X</td>
+</tr>
+<tr>
+<td><strong>graphe</strong></td>
+<td>2 %</td>
+<td>position dans le réseau</td>
+</tr>
+<tr>
+<td>ESR1, FCG</td>
+<td>≈ 0</td>
+<td>liaison d'ESR1 ; décomposition souris (valeurs manquantes pour la plupart des gènes)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Deux biais à connaître.</strong> (1) Le niveau moyen d'expression pèse surtout parce qu'un gène très exprimé a <strong>plus de puissance statistique</strong> pour être déclaré significatif. (2) Les variables de la souris sont absentes pour la plupart des gènes, ce qui écrase mécaniquement leur poids.</p>
+</blockquote>
+<h4 id="barres--shap-local--pourquoi-le-modele-classe-ce-gene-ainsi">Barres « SHAP local : pourquoi le modèle classe ce gène ainsi »</h4>
+<p>Pour <strong>votre gène</strong>, les 15 variables les plus influentes : <strong>barre vers la droite = pousse vers « biaisé par le sexe »</strong> ; <strong>vers la gauche = pousse vers « non biaisé »</strong>.</p>
+<p><strong>À retenir :</strong> l'IA <strong>repère des associations</strong>, jamais des causes. Elle sert à <strong>hiérarchiser des hypothèses</strong>.</p>
+<hr />
+<h3 id="onglet-9--cvae-contrefactuel">Onglet 9 — CVAE contrefactuel</h3>
+<p><strong>À quoi il sert :</strong> répondre à des questions « <strong>et si…</strong> » impossibles à tester dans la vraie vie : <em>« si cette souris avait eu XY au lieu de XX, sans rien changer d'autre, que ferait ce gène ? »</em></p>
+<h4 id="le-principe-simple">Le principe (simple)</h4>
+<p>Un <strong>CVAE</strong> (autoencodeur variationnel conditionnel) est un modèle d'IA entraîné sur les souris FCG. Il apprend à « résumer » une souris en quelques nombres (son <strong>identité biologique</strong>), puis à <strong>reconstruire</strong> son expression <strong>en connaissant ses conditions</strong> (XX/XY, ovaires/testicules, hormone). Pour faire un <strong>contrefactuel</strong> : on garde le même résumé (la même souris) et on <strong>change une condition</strong> avant de reconstruire. La <strong>différence</strong> estime l'effet de cette condition, gène par gène.</p>
+<h4 id="graphique-en-barres---effet-contrefactuel-estime-par-le-cvae-log2">Graphique en barres : « effet contrefactuel estimé par le CVAE (log2) »</h4>
+<p>Pour votre gène, une barre par <strong>changement imaginaire</strong> et par tissu :</p>
+<table>
+<thead>
+<tr>
+<th>Effet</th>
+<th>Question posée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chrom_XX_to_XY</code></td>
+<td>et si la souris était XY au lieu de XX ?</td>
+</tr>
+<tr>
+<td><code>gonad_ov_to_testes</code></td>
+<td>et si elle avait des testicules au lieu d'ovaires ?</td>
+</tr>
+<tr>
+<td><code>hormone_none_to_E2</code></td>
+<td>et si on lui donnait de l'œstradiol ?</td>
+</tr>
+<tr>
+<td><code>hormone_none_to_T</code></td>
+<td>et si on lui donnait de la testostérone ?</td>
+</tr>
+</tbody>
+</table>
+<p>La valeur <code>delta_log2</code> : <strong>positive</strong> = le gène <strong>monterait</strong>, <strong>négative</strong> = il <strong>baisserait</strong>.</p>
+<h4 id="menu--top-genes-pour-leffet---tableau">Menu « Top gènes pour l'effet » + tableau</h4>
+<p>Choisissez un effet : le tableau liste les <strong>30 gènes les plus bousculés</strong> (en valeur absolue) par ce changement.</p>
+<h4 id="encadre--comment-les-predictions-ont-elles-ete-validees">Encadré « Comment les prédictions ont-elles été validées ? »</h4>
+<p>Un contrefactuel n'est <strong>jamais observable</strong> (on ne peut pas avoir la même souris XX et XY), donc la validation est <strong>indirecte</strong>, en trois contrôles :</p>
+<ol>
+<li><strong>Accord avec un modèle statistique classique</strong> (modèle linéaire fait sur les mêmes souris) : tableau avec corrélation de Pearson <code>r</code>, de Spearman, <strong>concordance de signe</strong>, recoupement des 100 gènes les plus touchés et <strong>pente</strong>.</li>
+<li><strong>Contrôles positifs biologiques</strong> pour XX → XY : le gène du chromosome Y <code>DDX3Y</code> doit <strong>monter</strong> (+1,7 à +1,9 en log2) et <code>XIST</code> doit <strong>baisser</strong> (−0,6 à −0,8) : c'est le cas dans les deux tissus ✅.</li>
+<li><strong>Désentrelacement</strong> : l'espace latent (graphique du bas) ne doit pas séparer les conditions.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Effet</th>
+<th>Corrélation <code>r</code> avec le modèle classique (foie / tissu adipeux)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ovaires → testicules</td>
+<td>0,96 / 0,97</td>
+</tr>
+<tr>
+<td>rien → œstradiol</td>
+<td>0,83 / 0,87</td>
+</tr>
+<tr>
+<td>rien → testostérone</td>
+<td>0,91 / 0,56</td>
+</tr>
+<tr>
+<td>XX → XY</td>
+<td>0,64 / 0,68</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Limites à citer :</strong> l'accord prouve une <strong>cohérence interne</strong> (mêmes données), pas une validation externe. L'effet chromosomique est le moins bien reproduit (il est minuscule dans ces données). La <strong>pente &lt; 1</strong> signifie que le modèle <strong>sous-estime l'amplitude</strong> : fiez-vous aux <strong>signes et classements</strong>, pas aux valeurs absolues.</p>
+<h4 id="nuage-de-points--espace-latent">Nuage de points « Espace latent »</h4>
+<p>Chaque point est une souris résumée en deux nombres (<code>z0</code>, <code>z1</code>) ; couleur = hormone, forme = chromosome. <strong>C'est un contrôle de qualité : les couleurs et formes doivent être MÉLANGÉES.</strong> Si elles se séparaient en groupes nets, le résumé contiendrait l'information de condition et les contrefactuels ne seraient pas fiables.</p>
+<hr />
+<h3 id="onglet-10--enrichissements">Onglet 10 — Enrichissements</h3>
+<p><strong>À quoi il sert :</strong> un gène seul dit peu de chose. Cet onglet regroupe les gènes par <strong>fonction biologique</strong> : à quoi servent les gènes qui changent ensemble ?</p>
+<h4 id="menu--liste-de-genes">Menu « Liste de gènes »</h4>
+<p>Chaque liste est un groupe de gènes <strong>qui montent (<code>up</code>)</strong> ou <strong>qui baissent (<code>down</code>)</strong> dans une comparaison. Le nom se lit de gauche à droite :</p>
+<p><code>de_hormone | GSE115112 | breast_organoid | E2_6h_vs_control | up</code></p>
+<p>= <em>les gènes qui <strong>augmentent</strong> après 6 h d'œstradiol dans les organoïdes de sein.</em></p>
+<h4 id="graphique-en-barres-horizontales">Graphique en barres horizontales</h4>
+<ul>
+<li>chaque barre = une <strong>voie biologique</strong> (un ensemble de gènes qui travaillent ensemble, ex. « Estrogen Response Early ») ;</li>
+<li><strong>longueur de la barre</strong> = <code>−log10(padj)</code> : <strong>plus la barre est longue, plus l'enrichissement est fiable</strong>. Le seuil de fiabilité <code>padj = 0,05</code> correspond à une valeur d'environ <strong>1,3</strong> ;</li>
+<li><strong>couleur</strong> = la base de données d'origine :</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Base</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MSigDB Hallmark</strong></td>
+<td>50 grands « thèmes » biologiques bien définis</td>
+</tr>
+<tr>
+<td><strong>KEGG</strong></td>
+<td>voies métaboliques et de signalisation</td>
+</tr>
+<tr>
+<td><strong>GO Biological Process</strong></td>
+<td>processus biologiques (très détaillé)</td>
+</tr>
+<tr>
+<td><strong>Reactome</strong></td>
+<td>voies moléculaires curées</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sens biologique et contrôle de qualité :</strong> les enrichissements servent de <strong>contrôles positifs</strong>. Par exemple : après œstradiol, on retrouve bien « <strong>Estrogen Response Early/Late</strong> » ; chez les gènes plus exprimés chez les XY, on retrouve les <strong>déméthylases d'histones</strong> (<code>KDM5C</code>, <code>KDM5D</code>, <code>KDM6A</code>, <code>UTY</code>), qui sont des gènes du X/Y. Si la plateforme retrouve ce que la biologie connaît déjà, c'est un signe que la chaîne d'analyse est <strong>correcte</strong>.</p>
+<h4 id="tableau--voies-contenant-le-gene">Tableau « Voies contenant le gène »</h4>
+<p>Toutes les voies (de toutes les listes) qui <strong>contiennent votre gène</strong>, avec leur <code>Adjusted P-value</code>. Vide pour la plupart des gènes : c'est normal (seuls ~1 700 gènes appartiennent à une voie enrichie).</p>
+<hr />
+<h2 id="6-trois-parcours-guides">6. Trois parcours guidés</h2>
+<h3 id="parcours-a---un-gene-classique-du-chromosome-x--xist">Parcours A — « Un gène classique du chromosome X : XIST »</h3>
+<ol>
+<li><strong>Vue d'ensemble</strong> : <code>5 / 5</code> tissus biaisés, chromosome X.</li>
+<li><strong>Chromosomes</strong> : la ligne rouge est tout à droite de la distribution du X ; en hiPSC, <code>XIST</code> est présent chez XX et XXY, absent de XY.</li>
+<li><strong>Sexe (humain)</strong> : points très à droite du 0 (plus chez les femmes).</li>
+<li><strong>Conclusion à expliquer :</strong> <code>XIST</code> est l'interrupteur de l'inactivation du X ; sa différence de sexe est <strong>purement chromosomique</strong>.</li>
+</ol>
+<h3 id="parcours-b---un-gene-plutot-hormonal--esr1-ou-greb1">Parcours B — « Un gène plutôt hormonal : ESR1 ou GREB1 »</h3>
+<ol>
+<li><strong>Hormones</strong> : les barres montent après œstradiol dans plusieurs expériences.</li>
+<li><strong>Hormone × chromosome</strong> : lignes qui montent avec <code>E2</code> ; le facteur dominant est <code>hormone</code>.</li>
+<li><strong>Réseau</strong> : liens rouges (ESR1 ChIP) : cible directe probable.</li>
+<li><strong>Enrichissements</strong> : voies de réponse à l'œstrogène.</li>
+<li><strong>Conclusion :</strong> gène <strong>hormono-dépendant</strong>.</li>
+</ol>
+<h3 id="parcours-c---un-gene-lie-a-la-maladie--plvap">Parcours C — « Un gène lié à la maladie : PLVAP »</h3>
+<ol>
+<li><strong>Intégration &amp; maladie</strong> : regardez la carte <em>Maladie</em> et <em>Gènes de maladie (surexpression)</em>.</li>
+<li><strong>Sexe (humain)</strong> : ses lignes « plaque » montrent si le gène change dans la plaque.</li>
+<li><strong>IA explicable</strong> : la famille <em>athérosclérose</em> pèse 67 % de l'importance.</li>
+<li><strong>Conclusion prudente :</strong> le gène est lié à la plaque ; une différence <strong>F/H</strong> de cette réponse n'est pas démontrée (6 femmes seulement).</li>
+</ol>
+<hr />
+<h2 id="7-les-resultats-principaux-de-letude">7. Les résultats principaux de l'étude</h2>
+<ol>
+<li><strong>Différences de sexe dans le cœur et les artères</strong> : de 72 (coronaire) à 461 (aorte) gènes biaisés par le sexe selon le tissu, avec une <strong>forte sur-représentation des chromosomes X et Y</strong>.</li>
+<li><strong>Compensation du dosage du X</strong> : chez les cellules XX, l'inactivation du X compense le double de gènes ; seuls les <strong>gènes échappeurs</strong> (<code>XIST</code>, <code>KDM6A</code>, <code>PRRG3</code>, <code>CSF2RA</code>…) s'écartent.</li>
+<li><strong>Souris FCG</strong> : <strong>l'hormone domine</strong> (≈ 1 700–2 000 gènes par tissu), la gonade suit (180–324 gènes), le <strong>chromosome</strong> ne concerne que 6 à 9 gènes, et <strong>aucune interaction</strong> hormone × chromosome ne survit à la correction multiple.</li>
+<li><strong>Sexe ↔ chromosomes</strong> se recoupent fortement (gènes du X) ; <strong>sexe ↔ hormones</strong> non, dans les données disponibles.</li>
+<li><strong>Maladie</strong> : la plaque modifie des milliers de gènes, mais pas spécifiquement ceux biaisés par le sexe ; aucune réponse à la plaque différente entre sexes n'est démontrée (6 femmes, 26 hommes).</li>
+<li><strong>IA</strong> : tous les modèles font ≈ 4 fois mieux que le hasard ; le modèle le plus simple suffit ; l'athérosclérose est la famille la plus informative.</li>
+<li><strong>Contrefactuels</strong> : le CVAE retrouve les effets du modèle linéaire (r jusqu'à 0,97) et les contrôles biologiques (<code>DDX3Y</code> monte, <code>XIST</code> baisse).</li>
+</ol>
+<hr />
+<h2 id="8-ce-que-la-plateforme-ne-permet-pas-de-conclure">8. Ce que la plateforme ne permet PAS de conclure</h2>
+<ul>
+<li><strong>Aucune causalité</strong> : tout est association. L'IA et le CVAE sont des outils pour <strong>formuler des hypothèses</strong>.</li>
+<li><strong>Humain : hormones et chromosomes sont confondus</strong> (XX va avec un environnement hormonal féminin). Seul le modèle de souris les sépare, et seulement dans <strong>2 tissus</strong> (pas le cœur).</li>
+<li><strong>Les expériences hormonales sont en laboratoire</strong> (cellules cultivées), pas chez des patients.</li>
+<li><strong>Petits effectifs</strong> : 3 XX / 3 XY en hiPSC ; 6 femmes en plaque ; 4–5 souris par groupe. Une absence de résultat peut venir du <strong>manque de puissance</strong>.</li>
+<li><strong>Le sexe de 4 jeux de données sur 9 est déduit</strong> (XIST, gènes du Y), non noté.</li>
+<li><strong>Les contrefactuels sont des extrapolations de modèle</strong>, validées seulement par cohérence interne.</li>
+<li><strong>Correspondance souris ↔ humain</strong> : majoritairement par orthologues stricts 1:1 ; un repli par le nom du gène a ajouté quelques gènes (moins rigoureux).</li>
+<li><strong>Tests multiples</strong> : plusieurs croisements sont faits ; un « indice faible » (p entre 0,001 et 0,05) n'est pas un résultat.</li>
+</ul>
+<hr />
+<h2 id="9-questions-frequentes">9. Questions fréquentes</h2>
+<p><strong>Un onglet est vide pour mon gène. Est-ce un bug ?</strong>
+Non. Chaque source ne couvre qu'une partie des gènes. Ouvrez « Couverture des données » dans la Vue d'ensemble : une raison est indiquée pour chaque source.</p>
+<p><strong>Pourquoi la décomposition hormone / chromosome n'existe que pour quelques gènes ?</strong>
+Parce qu'elle vient d'un modèle <strong>de souris</strong>, mesuré dans <strong>deux tissus</strong>, et qu'il faut un orthologue humain 1:1 exprimé. Environ 4 000 gènes sont couverts.</p>
+<p><strong>Qu'est-ce qu'un résultat « significatif » ?</strong>
+<code>padj &lt; 0,05</code> <strong>et</strong> différence d'au moins 19 % (log2FC ≥ 0,25 en valeur absolue).</p>
+<p><strong>Que veut dire « ➖ » dans l'onglet Intégration ?</strong>
+Le gène a été testé et ne montre pas d'effet. C'est une information utile.</p>
+<p><strong>Pourquoi l'AUPRC est si faible ?</strong>
+Parce que la référence (le hasard) n'est pas 0,5 mais 0,028 ; les modèles font environ 4 fois mieux.</p>
+<p><strong>Les résultats prouvent-ils que les hormones causent la différence entre sexes ?</strong>
+Non : ils montrent des associations. Les hormones dominent dans la souris FCG, mais cela ne se transpose pas automatiquement à l'humain.</p>
+<p><strong>Je veux changer de langue.</strong>
+Boutons <em>English / Français</em> en haut à droite.</p>
+<p><strong>Le site est lent à s'ouvrir.</strong>
+Il charge des tables volumineuses ; patientez quelques secondes au premier affichage.</p>
+<hr />
+<h2 id="10-glossaire">10. Glossaire</h2>
+<table>
+<thead>
+<tr>
+<th>Terme</th>
+<th>Définition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AUROC</strong></td>
+<td>Note de 0,5 (hasard) à 1 (parfait) de la capacité à classer les cas positifs avant les négatifs.</td>
+</tr>
+<tr>
+<td><strong>AUPRC</strong></td>
+<td>Note de précision pour les classes rares ; le hasard vaut la proportion de positifs.</td>
+</tr>
+<tr>
+<td><strong>Autosome</strong></td>
+<td>Chromosome non sexuel (1 à 22).</td>
+</tr>
+<tr>
+<td><strong>CVAE</strong></td>
+<td>Autoencodeur variationnel conditionnel : modèle d'IA qui reconstruit l'expression selon des conditions.</td>
+</tr>
+<tr>
+<td><strong>Contrefactuel</strong></td>
+<td>Résultat hypothétique : « que se passerait-il si on changeait une seule condition ? ».</td>
+</tr>
+<tr>
+<td><strong>ChIP-seq</strong></td>
+<td>Technique qui repère où une protéine (ex. ESR1) se fixe sur l'ADN.</td>
+</tr>
+<tr>
+<td><strong>Co-expression</strong></td>
+<td>Deux gènes qui varient ensemble.</td>
+</tr>
+<tr>
+<td><strong>Dosage génique</strong></td>
+<td>Quantité de produit d'un gène ; ici, la comparaison XX vs XY.</td>
+</tr>
+<tr>
+<td><strong>Échappeur (gène)</strong></td>
+<td>Gène du X qui échappe à l'inactivation.</td>
+</tr>
+<tr>
+<td><strong>Enrichissement</strong></td>
+<td>Test qui montre qu'un groupe de gènes appartient plus souvent que par hasard à une voie biologique.</td>
+</tr>
+<tr>
+<td><strong>FCG (Four Core Genotypes)</strong></td>
+<td>Souris qui dissocient chromosome, gonade et hormone.</td>
+</tr>
+<tr>
+<td><strong>GTEx</strong></td>
+<td>Grande base humaine d'expression génique par tissu.</td>
+</tr>
+<tr>
+<td><strong>hiPSC</strong></td>
+<td>Cellules souches pluripotentes induites humaines.</td>
+</tr>
+<tr>
+<td><strong>Interaction</strong></td>
+<td>Effet combiné de deux facteurs différent de la somme de leurs effets.</td>
+</tr>
+<tr>
+<td><strong>IC 95 %</strong></td>
+<td>Intervalle de confiance à 95 %.</td>
+</tr>
+<tr>
+<td><strong>Odds ratio</strong></td>
+<td>Rapport de cotes : mesure de combien un recoupement dépasse le hasard.</td>
+</tr>
+<tr>
+<td><strong>padj</strong></td>
+<td>p-valeur corrigée pour les tests multiples (FDR de Benjamini–Hochberg).</td>
+</tr>
+<tr>
+<td><strong>SHAP</strong></td>
+<td>Méthode d'explication : contribution de chaque variable à une prédiction.</td>
+</tr>
+<tr>
+<td><strong>TF (facteur de transcription)</strong></td>
+<td>Protéine qui active ou éteint d'autres gènes.</td>
+</tr>
+<tr>
+<td><strong>Test de Fisher</strong></td>
+<td>Test statistique de recoupement entre deux listes.</td>
+</tr>
+<tr>
+<td><strong>XIST</strong></td>
+<td>Gène qui initie l'inactivation d'un chromosome X.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Ce guide décrit la plateforme telle qu'elle est déployée. Les chiffres cités proviennent des résultats actuellement chargés (dossier <code>results/</code>) et peuvent évoluer si le pipeline est relancé. Aucun résultat ne doit être présenté sans ses limites (section 8).</em></p></main></div></body></html>

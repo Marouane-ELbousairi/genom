@@ -4,6 +4,8 @@ Pipeline intégratif reproductible : pour un gène donné, quelle part des diff�
 entre sexes est associée à la régulation hormonale, quelle part au complément chromosomique
 (XX/XY), et existe-t-il une interaction entre les deux ?
 
+📖 **Pour comprendre et utiliser la plateforme : [`GUIDE_UTILISATEUR.md`](GUIDE_UTILISATEUR.md)** (version web autonome : `app/static/guide-utilisateur.html`, lien dans la barre de gauche du site).
+
 👉 **Lisez [`GUIDE.md`](GUIDE.md)** : installation, liens de téléchargement exacts, commande de
 chaque étape, résultats obtenus et limites à citer.
 
@@ -41,7 +43,7 @@ app/app.py                    application de visualisation des gènes (9 onglets
 
 ## Résultats principaux (données réelles, pipeline exécuté)
 
-* GTEx, 2 196 échantillons cardiovasculaires : 80 à 1 440 gènes biaisés par le sexe selon le tissu,
+* GTEx, 2 196 échantillons cardiovasculaires : 72 à 461 gènes biaisés par le sexe selon le tissu (padj < 0,05 et |log2FC| > 0,25 ; 80 à 1 440 avec le seuil padj seul),
   avec une forte sur-représentation des chromosomes X et Y.
 * hiPSC isogéniques : le dosage du chrX est compensé globalement ; seuls les gènes échappant à
   l'inactivation s'écartent (XIST, PRRG3, CSF2RA, XG, ELF4…).
