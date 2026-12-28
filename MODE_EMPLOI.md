@@ -70,9 +70,9 @@ Elle est visible depuis tous les onglets et pilote **tout le site**.
 
 ---
 
-## 4. Les 9 onglets, un par un
+## 4. Les 10 onglets, un par un
 
-En haut de la page, neuf onglets. Cliquez pour passer de l'un à l'autre.
+En haut de la page, dix onglets. À droite, le bouton **Français / English** change la langue de tout le site. Cliquez pour passer de l'un à l'autre.
 
 ### Onglet 1 — « Vue d'ensemble » : la réponse en un coup d'œil
 
@@ -94,7 +94,24 @@ Chaque couleur est une cause, et plus sa part est large, plus elle compte.
 > c'est le gène qui éteint le deuxième chromosome X chez les femmes, donc il est
 > massivement plus actif chez elles. C'est le meilleur test pour vérifier que le site marche.
 
-### Onglet 2 — « Sexe (humain) » : hommes contre femmes
+### Onglet 2 — « Intégration & maladie » : hormones, chromosomes et maladie côte à côte
+
+C'est l'onglet qui met **ensemble** ce que les autres montrent séparément.
+
+**1. Votre gène.** Quatre cartes : *Sexe*, *Hormones*, *Chromosomes*, *Maladie*. 🟢 = effet significatif,
+➖ = testé, rien de significatif (c'est une information), ⚪ = gène non mesuré. Dessous, un graphique place
+**tous** les effets humains mesurés sur le même axe (log2FC avec intervalle de confiance).
+
+**2. Tous les gènes.** Un tableau dit si les listes de gènes se recoupent plus que le hasard (colonne « attendu au hasard »).
+Résultat : fort recoupement *sexe × caryotype* (gènes du X), aucun lien démontré *sexe × hormone* ni *sexe × plaque*.
+
+**3. Gènes convergents.** Les gènes qui touchent plusieurs axes à la fois : des pistes, pas des preuves.
+
+> **À ne pas sur-interpréter.** Ce sont des associations. Les expériences hormonales sont faites *in vitro* ; le jeu de données
+> « plaque » compte 6 femmes et 26 hommes, donc trop peu pour détecter une réponse différente selon le sexe.
+> « Pas de lien démontré » ne veut pas dire « pas de lien ».
+
+### Onglet 3 — « Sexe (humain) » : hommes contre femmes
 
 **Le graphique du haut** : un point par jeu de données.
 * Le point **à droite du trait vertical** = le gène est plus actif **chez les femmes** ;
@@ -115,7 +132,7 @@ Des boîtes qui ne se chevauchent pas = une différence nette.
 > `KDM6A` logFC = **+0,66** seulement, mais `padj` = 0,0000…1 : une petite différence,
 > mesurée de façon extrêmement fiable. Les trois cas de figure en trois gènes.
 
-### Onglet 3 — « Hormones » : réaction aux traitements
+### Onglet 4 — « Hormones » : réaction aux traitements
 
 **Les barres horizontales** : une par expérience. Chaque barre dit si le gène augmente
 (barre vers la droite) ou diminue (vers la gauche) **après un traitement hormonal**
@@ -129,7 +146,7 @@ C'est souvent l'explication quand un tissu ne réagit pas : *sans antenne, pas d
 > logFC +2,2 (≈ 4,5 fois plus). À l'inverse, les cellules vasculaires de l'étude GSE171709
 > ne montrent **aucune** réaction : regardez la carte des récepteurs, vous comprendrez pourquoi.
 
-### Onglet 4 — « Chromosomes » : l'effet XX / XY / XXY / X0
+### Onglet 5 — « Chromosomes » : l'effet XX / XY / XXY / X0
 
 **Le graphique du haut** : des cellules souches **identiques sauf leurs chromosomes sexuels**.
 Quatre colonnes : `X0` (un seul X), `XX`, `XY`, `XXY`. Les points montent-ils avec le nombre de X ?
@@ -144,7 +161,7 @@ du deuxième X — un petit groupe de gènes très étudiés.
 > À savoir : la plupart des gènes du X ne montrent **aucune** différence XX/XY. C'est normal et
 > c'est même un résultat : l'organisme compense automatiquement le deuxième chromosome X.
 
-### Onglet 5 — « Hormone × chromosome » : le cœur du projet
+### Onglet 6 — « Hormone × chromosome » : le cœur du projet
 
 C'est l'onglet qui répond à la question : *les hormones et les chromosomes agissent-ils
 séparément, ou se combinent-ils ?*
@@ -165,7 +182,7 @@ Deux lignes de couleur : `XX` et `XY`.
 > pas une découverte. Avec 5 souris par groupe, le site n'a pas la puissance de trancher —
 > et c'est honnête de le dire ainsi.
 
-### Onglet 6 — « Réseau » : les gènes voisins
+### Onglet 7 — « Réseau » : les gènes voisins
 
 Votre gène est au **centre**, ses partenaires autour. Chaque trait est un lien connu :
 
@@ -179,7 +196,7 @@ La **couleur des ronds** indique si ces voisins diffèrent eux aussi entre homme
 > Si l'onglet affiche « 0 voisin direct », ce gène n'a simplement aucun lien répertorié.
 > Essayez un gène plus connu, comme `ESR1`.
 
-### Onglet 7 — « IA explicable » : peut-on faire confiance au modèle ?
+### Onglet 8 — « IA explicable » : peut-on faire confiance au modèle ?
 
 **Le graphique du haut** compare 4 intelligences artificielles. Deux notes, entre 0 et 1,
 **plus c'est haut, mieux c'est** : `AUROC` et `AUPRC`.
@@ -196,7 +213,7 @@ vers la gauche = il l'en dissuade.
 > Tous font bien mieux que le hasard, mais la complexité n'a rien apporté ici.
 > Le modèle **repère des associations, jamais des causes**.
 
-### Onglet 8 — « CVAE contrefactuel » : « et si… ? »
+### Onglet 9 — « CVAE contrefactuel » : « et si… ? »
 
 Cet onglet répond à des questions impossibles à poser en vrai :
 **« si cette souris avait eu XY au lieu de XX, sans rien changer d'autre, que serait-il arrivé ? »**
@@ -213,7 +230,7 @@ si les couleurs se séparent nettement en groupes, le modèle est mal entraîné
 > **r = 0,56 à 0,97** (1,00 = accord parfait). L'effet des gonades est le mieux reproduit (0,96–0,97),
 > l'effet chromosomique le moins bien (0,64–0,68) — à mentionner si vous citez ces résultats.
 
-### Onglet 9 — « Enrichissements » : à quoi servent ces gènes ?
+### Onglet 10 — « Enrichissements » : à quoi servent ces gènes ?
 
 Un gène seul dit peu de chose. Cet onglet regroupe les gènes par **fonction biologique**.
 
@@ -258,7 +275,8 @@ Un gène seul dit peu de chose. Cet onglet regroupe les gènes par **fonction bi
 
 | Ce que vous voyez | Ce que ça veut dire | Quoi faire |
 |---|---|---|
-| Un onglet est **vide** | L'étape de calcul correspondante n'a pas encore été lancée | Dans le Terminal : `make all` |
+| Un onglet est **vide pour un gène** | Normal : chaque source ne couvre qu'une partie des gènes. Ouvrez « Couverture des données » dans la *Vue d'ensemble* | Essayez ESR1, AR, XIST |
+| Un onglet est **vide pour tous les gènes** | L'étape de calcul correspondante n'a pas encore été lancée | Dans le Terminal : `make all` |
 | « 0 voisin direct » | Ce gène n'a aucun lien répertorié | Essayez un gène plus étudié (`ESR1`) |
 | Mon gène est **absent du menu** | Il n'a été mesuré dans aucun jeu de données | Vérifiez l'orthographe, en majuscules |
 | `significant` = faux partout | Aucune différence fiable détectée | **C'est un résultat valable**, à rapporter tel quel |
@@ -269,7 +287,7 @@ Un gène seul dit peu de chose. Cet onglet regroupe les gènes par **fonction bi
 
 ## 7. Les 5 phrases à retenir
 
-1. **Tout part du menu « Gène »** à gauche ; les 9 onglets suivent.
+1. **Tout part du menu « Gène »** à gauche ; les 10 onglets suivent.
 2. **`logFC`** = l'ampleur du changement ; **`padj`** = la fiabilité. Toujours citer les deux.
 3. **Positif = plutôt féminin, négatif = plutôt masculin** dans l'onglet Sexe.
 4. **Lignes parallèles = pas d'interaction** dans l'onglet Hormone × chromosome.

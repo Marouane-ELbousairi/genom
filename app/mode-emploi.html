@@ -165,6 +165,7 @@ footer{max-width:var(--maxw); margin:0 auto; padding:26px 0 0; border-top:1px so
       <li><a href="#mots"><span>2</span> Quatre mots à connaître</a></li>
       <li><a href="#barre"><span>3</span> La colonne de gauche</a></li>
       <li><a href="#onglet1"><span>4</span> Vue d'ensemble</a></li>
+      <li><a href="#onglet1b"><span>4b</span> Intégration &amp; maladie</a></li>
       <li><a href="#onglet2"><span>5</span> Sexe (humain)</a></li>
       <li><a href="#onglet3"><span>6</span> Hormones</a></li>
       <li><a href="#onglet4"><span>7</span> Chromosomes</a></li>
@@ -353,6 +354,22 @@ make app</code></pre>
     <div class="note ok">
       <span class="tag">Exemple à essayer</span>
       <p>Choisissez <code>XIST</code>. Vous verrez <code>5 / 5</code> tissus et chromosome <span class="pill x">X</span> : c'est le gène qui éteint le deuxième chromosome X chez les femmes, donc il est massivement plus actif chez elles. C'est le meilleur test pour vérifier que le site fonctionne.</p>
+    </div>
+  </section>
+
+  <!-- 4b -->
+  <section id="onglet1b">
+    <h2><span class="num">4b</span>Intégration &amp; maladie : hormones, chromosomes et maladie côte à côte</h2>
+    <p>Cet onglet met <strong>ensemble</strong> ce que les autres montrent séparément, d'abord pour votre gène, puis pour tous les gènes.</p>
+    <h3>1. Votre gène</h3>
+    <p>Quatre cartes : <em>Sexe</em>, <em>Hormones</em>, <em>Chromosomes</em>, <em>Maladie</em>. 🟢 effet significatif · ➖ testé, rien de significatif (c'est une information) · ⚪ gène non mesuré. Dessous, un graphique place <strong>tous</strong> les effets humains mesurés sur le même axe.</p>
+    <h3>2. Tous les gènes</h3>
+    <p>Un tableau indique si les listes de gènes se recoupent plus que le hasard (colonne « attendu au hasard »). Résultat : fort recoupement <em>sexe × caryotype</em> (gènes du chromosome X) ; aucun lien démontré <em>sexe × hormone</em> ni <em>sexe × plaque</em>.</p>
+    <h3>3. Gènes convergents</h3>
+    <p>Les gènes qui touchent plusieurs axes à la fois : des pistes à discuter, pas des preuves.</p>
+    <div class="note warn">
+      <span class="tag">À ne pas sur-interpréter</span>
+      <p>Ce sont des associations. Les expériences hormonales sont faites <em>in vitro</em> ; le jeu de données « plaque » compte 6 femmes et 26 hommes, trop peu pour détecter une réponse différente selon le sexe. « Pas de lien démontré » ne veut pas dire « pas de lien ».</p>
     </div>
   </section>
 
@@ -900,7 +917,7 @@ make app</code></pre>
   <section id="retenir">
     <h2><span class="num">15</span>Les cinq phrases à retenir</h2>
     <ol class="steps">
-      <li><strong>Tout part du menu « Gène »</strong> à gauche ; les neuf onglets suivent.</li>
+      <li><strong>Tout part du menu « Gène »</strong> à gauche ; les dix onglets suivent.</li>
       <li><strong><code>logFC</code> = l'ampleur du changement ; <code>padj</code> = la fiabilité.</strong> Toujours citer les deux.</li>
       <li><strong>Positif = plutôt féminin, négatif = plutôt masculin</strong> dans l'onglet Sexe.</li>
       <li><strong>Lignes parallèles = pas d'interaction</strong> dans l'onglet Hormone × chromosome.</li>
