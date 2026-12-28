@@ -7,3 +7,10 @@ gatherUsageStats = false
 
 [client]
 toolbarMode = "viewer"
+
+[theme]
+base = "light"
+primaryColor = "#1b6f8a"
+backgroundColor = "#f3f8fb"
+secondaryBackgroundColor = "#e4eef5"
+textColor = "#14222e"
