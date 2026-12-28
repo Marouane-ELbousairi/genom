@@ -36,7 +36,7 @@ src/c_graph/
   10_train_gnn.py             [C] GAT vs GCN vs XGBoost + SHAP
 src/e_cvae/11_cvae.py         [E] VAE conditionnel et contrefactuels
 src/d_powerbi/12_export_powerbi.py  [D] modèle en étoile pour Power BI
-app/app.py                    application de visualisation des gènes (9 onglets, bilingue FR/EN : bouton en haut)
+app/app.py                    application de visualisation des gènes (9 onglets, bilingue EN/FR, anglais par défaut : bouton en haut)
 ```
 
 ## Résultats principaux (données réelles, pipeline exécuté)

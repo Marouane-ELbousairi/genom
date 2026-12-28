@@ -1,7 +1,7 @@
 """Application de visualisation des gènes — sexe, hormones, chromosomes, interaction, réseau, IA.
 
-Bilingue : français (par défaut) / English, au choix via le bouton en haut de page
-(ou directement par l'URL : ?lang=en).
+Bilingue : English (par défaut) / français, au choix via le bouton en haut de page
+(ou directement par l'URL : ?lang=fr).
 
 Lancement : streamlit run app/app.py     (s'ouvre sur http://localhost:8501)
 Chaque onglet lit les fichiers de results/ ; un onglet s'affiche vide si l'étape correspondante n'a pas tourné.
@@ -29,11 +29,11 @@ a[href*="github.com"][class*="viewerBadge"], [class*="viewerBadge"], [class*="_p
 header[data-testid="stHeader"] {background: transparent;}
 </style>""", unsafe_allow_html=True)
 
-# ------------------------------------------------------------------ langue (FR par défaut, EN au choix)
-LANGS = {"fr": "Français", "en": "English"}
+# ------------------------------------------------------------------ langue (EN par défaut, FR au choix)
+LANGS = {"en": "English", "fr": "Français"}
 if "lang" not in st.session_state:
-    _q = st.query_params.get("lang", "fr")
-    st.session_state["lang"] = _q if _q in LANGS else "fr"
+    _q = st.query_params.get("lang", "en")
+    st.session_state["lang"] = _q if _q in LANGS else "en"
 LANG = st.columns([6, 2])[1].radio("Langue / Language", list(LANGS), format_func=LANGS.get,
                                    horizontal=True, key="lang")
 st.query_params["lang"] = LANG
