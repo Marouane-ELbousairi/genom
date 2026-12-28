@@ -281,16 +281,15 @@ contrefactuels et les coefficients du modèle linéaire de l'étape 5. Corrélat
 
 | Effet contrefactuel | Foie | Tissu adipeux |
 |---|---|---|
-| ovaires → testicules | **0,95** | **0,96** |
-| rien → testostérone | 0,88 | 0,72 |
-| rien → œstradiol | 0,85 | 0,85 |
-| XX → XY | 0,74 | 0,61 |
+| ovaires → testicules | **0,97** | **0,98** |
+| rien → testostérone | 0,93 | 0,63 |
+| rien → œstradiol | 0,82 | 0,88 |
+| XX → XY | 0,71 | 0,63 |
 
 **Validation étendue** (`13_validate_cvae.py` → `validation_extended.csv`, `positive_controls.csv`) : en plus du
-r de Pearson, concordance de signe (79–89 % des gènes ; 92–100 % parmi les 10 % d'effets linéaires les plus forts),
-recouvrement des 100 gènes les plus touchés (35–85) et pente de régression (0,18–0,72 : le CVAE **sous-estime
-l'amplitude** des effets, il faut lire classements et signes). Contrôles positifs XX→XY : *DDX3Y* monte (+1,5 à
-+1,7 log2) et *XIST* baisse (−0,6 à −0,7) dans les deux tissus. Limite : cet accord est une cohérence interne (mêmes
+r de Pearson, concordance de signe (68–93 % des gènes ; 91–100 % parmi les 10 % d'effets linéaires les plus forts),
+recouvrement des 100 gènes les plus touchés (36–85) et pente de régression (0,22–0,81 : le CVAE **sous-estime
+l'amplitude** des effets, il faut lire classements et signes). Contrôles positifs XX→XY : *DDX3Y* monte (+1,7 log2) et *XIST* baisse (−0,6 à −0,8) dans les deux tissus. Limite : cet accord est une cohérence interne (mêmes
 souris), pas une validation externe.
 
 Le CVAE retrouve donc les effets du modèle linéaire sans en avoir la formule : c'est le

@@ -11,7 +11,7 @@ Validation : corrélation entre Δ (CVAE) et les coefficients du modèle linéai
 
 Sorties : results/cvae/counterfactual_effects.parquet, results/cvae/latent.parquet,
           results/cvae/validation.csv, results/cvae/model_<tissu>.pt
-Usage   : python src/e_cvae/11_cvae.py [--device mps] [--epochs 400] [--n-genes 3000]
+Usage   : python src/e_cvae/11_cvae.py [--device mps] [--epochs 400] [--n-genes 100000]
 """
 import argparse
 import sys
@@ -117,7 +117,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default="mps")
     ap.add_argument("--epochs", type=int, default=400)
-    ap.add_argument("--n-genes", type=int, default=3000)
+    ap.add_argument("--n-genes", type=int, default=100000)  # 100000 = tous les gènes orthologues exprimés
     args = ap.parse_args()
     device = torch.device("mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu")
     OUT.mkdir(parents=True, exist_ok=True)

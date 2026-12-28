@@ -210,8 +210,8 @@ Cet onglet répond à des questions impossibles à poser en vrai :
 si les couleurs se séparent nettement en groupes, le modèle est mal entraîné.
 
 > Fiabilité vérifiée sur vos données : ces prédictions retrouvent les calculs classiques à
-> **r = 0,61 à 0,96** (1,00 = accord parfait). L'effet des gonades est le mieux reproduit (0,95),
-> l'effet chromosomique le moins bien (0,61) — à mentionner si vous citez ces résultats.
+> **r = 0,63 à 0,98** (1,00 = accord parfait). L'effet des gonades est le mieux reproduit (0,97),
+> l'effet chromosomique le moins bien (0,63) — à mentionner si vous citez ces résultats.
 
 ### Onglet 9 — « Enrichissements » : à quoi servent ces gènes ?
 

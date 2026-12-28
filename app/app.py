@@ -83,6 +83,82 @@ metrics, cvae = load("gnn/metrics.csv"), load("cvae/counterfactual_effects.parqu
 all_genes = sorted(set().union(*[set(d.gene.dropna()) for d in (de_sex, de_h, de_c, fcg)
                                  if d is not None and "gene" in d])) or ["XIST"]
 
+# ------------------------------------------------------------------ couverture et synthèse par gène
+@st.cache_data
+def gene_sets() -> dict:
+    """Ensembles de gènes couverts par chaque source (calculé une fois)."""
+    g = lambda d: set(d.gene.dropna()) if d is not None else set()
+    return {"sex": g(de_sex), "hormone": g(de_h), "chrom": g(de_c), "fcg": g(fcg), "cvae": g(cvae), "shap": g(shap_v),
+            "net": (set(edges.src) | set(edges.dst)) if edges is not None else set(),
+            "enr": {x for v in enr.Genes.dropna() for x in v.split(";")} if enr is not None else set()}
+
+
+def coverage_rows(gn: str) -> list[tuple[str, bool, str]]:
+    cs = gene_sets()
+    return [
+        (_("Sexe, données humaines (onglet 2)", "Sex, human data (tab 2)"), gn in cs["sex"],
+         _("gène non retenu : trop peu exprimé pour être testé", "gene not retained: expressed too weakly to be tested")),
+        (_("Hormones (onglet 3)", "Hormones (tab 3)"), gn in cs["hormone"],
+         _("gène non retenu dans les jeux de données hormonaux", "gene not retained in the hormone datasets")),
+        (_("Chromosomes, hiPSC (onglet 4)", "Chromosomes, hiPSC (tab 4)"), gn in cs["chrom"],
+         _("gène non mesuré dans les hiPSC isogéniques", "gene not measured in the isogenic hiPSCs")),
+        (_("Hormone × chromosome, souris FCG (onglet 5)", "Hormone × chromosome, mouse FCG (tab 5)"), gn in cs["fcg"],
+         _("pas d'orthologue souris 1:1, ou gène non exprimé dans le foie / le tissu adipeux (seuls 2 tissus murins)",
+           "no 1:1 mouse ortholog, or gene not expressed in liver / adipose (only 2 mouse tissues)")),
+        (_("Réseau de régulation (onglet 6)", "Regulatory network (tab 6)"), gn in cs["net"],
+         _("aucun lien TF→cible, ESR1 ChIP-seq ou co-expression répertorié", "no TF→target, ESR1 ChIP-seq or co-expression link recorded")),
+        (_("IA explicable (onglet 7)", "Explainable AI (tab 7)"), gn in cs["shap"],
+         _("gène absent du graphe d'apprentissage", "gene absent from the training graph")),
+        (_("CVAE contrefactuel (onglet 8)", "Counterfactual CVAE (tab 8)"), gn in cs["cvae"],
+         _("le CVAE n'est entraîné que sur les gènes ayant un orthologue souris 1:1 et exprimés", "the CVAE is trained only on 1:1 mouse orthologs that are expressed")),
+        (_("Enrichissements (onglet 9)", "Enrichment (tab 9)"), gn in cs["enr"],
+         _("appartient à aucune voie significative parmi les listes de gènes analysées (normal pour la plupart des gènes)",
+           "in no significant pathway among the analysed gene lists (normal for most genes)")),
+    ]
+
+
+def synthesis(gn: str) -> list[str]:
+    """Réponse à la question centrale à partir des données HUMAINES, disponibles pour la plupart des gènes."""
+    out = []
+    if de_sex is not None:
+        g = de_sex[(de_sex.gene == gn) & de_sex.dataset.str.startswith("GTEx")]
+        if len(g):
+            ns, d = int(g.significant.sum()), g.logFC.mean()
+            who = _("plus exprimé chez les femmes", "higher in females") if d > 0 else _("plus exprimé chez les hommes", "higher in males")
+            if ns:
+                out.append(_(f"**Sexe :** biais significatif dans {ns}/{len(g)} tissus cardiovasculaires GTEx ({who}, log2FC moyen {d:+.2f}).",
+                             f"**Sex:** significant bias in {ns}/{len(g)} GTEx cardiovascular tissues ({who}, mean log2FC {d:+.2f})."))
+            else:
+                out.append(_(f"**Sexe :** aucun biais significatif dans les {len(g)} tissus GTEx testés (log2FC moyen {d:+.2f}).",
+                             f"**Sex:** no significant bias in the {len(g)} GTEx tissues tested (mean log2FC {d:+.2f})."))
+    if de_h is not None:
+        h = de_h[de_h.gene == gn]
+        if len(h):
+            sg = h[h.significant]
+            if len(sg):
+                top = sg.loc[sg.logFC.abs().idxmax()]
+                out.append(_(f"**Hormones :** répond dans {len(sg)}/{len(h)} contrastes hormonaux (le plus fort : {top.dataset} · {top.contrast}, log2FC {top.logFC:+.2f}).",
+                             f"**Hormones:** responds in {len(sg)}/{len(h)} hormone contrasts (strongest: {top.dataset} · {top.contrast}, log2FC {top.logFC:+.2f})."))
+            else:
+                out.append(_(f"**Hormones :** aucune réponse significative dans les {len(h)} contrastes testés.",
+                             f"**Hormones:** no significant response in the {len(h)} contrasts tested."))
+    if de_c is not None:
+        c = de_c[de_c.gene == gn]
+        if len(c):
+            ns = int(c.significant.sum())
+            out.append(_(f"**Chromosomes (hiPSC isogéniques) :** {ns}/{len(c)} contrastes caryotypiques significatifs.",
+                         f"**Chromosomes (isogenic hiPSC):** {ns}/{len(c)} karyotype contrasts significant."))
+    if de_sex is not None:
+        cc = de_sex[de_sex.gene == gn].chrom_class
+        if len(cc) and cc.iloc[0] in ("X", "Y"):
+            out.append(_(f"**Localisation :** gène du chromosome {cc.iloc[0]} → une composante chromosomique est plausible.",
+                         f"**Location:** chromosome {cc.iloc[0]} gene → a chromosomal component is plausible."))
+        elif len(cc):
+            out.append(_("**Localisation :** gène autosomique → un biais de sexe passerait plutôt par les hormones ou des régulateurs du X/Y.",
+                         "**Location:** autosomal gene → a sex bias would rather go through hormones or X/Y regulators."))
+    return out
+
+
 # ------------------------------------------------------------------ barre latérale
 st.sidebar.title(_("🧬 Explorateur de gènes", "🧬 Gene explorer"))
 default = all_genes.index("KDM6A") if "KDM6A" in all_genes else 0
@@ -114,6 +190,24 @@ with tabs[0]:
                   int(de_h[de_h.gene == gene].significant.sum()))
     if pred is not None and gene in set(pred.gene):
         c4.metric(_("P(biais sexuel) — GAT", "P(sex bias) — GAT"), f"{pred.set_index('gene').loc[gene, 'p_gat']:.2f}")
+    st.subheader(_("Synthèse pour ce gène (données humaines)", "Summary for this gene (human data)"))
+    syn = synthesis(gene)
+    for line in syn:
+        st.markdown("- " + line)
+    if not syn:
+        st.warning(_("Ce gène n'a pas été testé dans les jeux de données humains (trop peu exprimé).",
+                     "This gene was not tested in the human datasets (expressed too weakly)."))
+    cov = coverage_rows(gene)
+    with st.expander(_(f"Couverture des données : {sum(c[1] for c in cov)}/{len(cov)} sources pour {gene}",
+                       f"Data coverage: {sum(c[1] for c in cov)}/{len(cov)} sources for {gene}"), expanded=False):
+        st.dataframe(pd.DataFrame({_("source", "source"): [c[0] for c in cov],
+                                   _("données", "data"): ["✅" if c[1] else "—" for c in cov],
+                                   _("si absent : pourquoi", "if absent: why"): ["" if c[1] else c[2] for c in cov]}),
+                     width="stretch", hide_index=True)
+        st.caption(_("Un onglet vide n'est pas une erreur : chaque source ne couvre qu'une partie des gènes "
+                     "(la décomposition hormone/chromosome/gonade n'existe que chez la souris FCG, 2 tissus).",
+                     "An empty tab is not an error: each source covers only part of the genes "
+                     "(the hormone/chromosome/gonad decomposition exists only in the FCG mouse, 2 tissues)."))
     if fcg is not None:
         f = fcg[fcg.gene == gene]
         if len(f):
@@ -196,6 +290,9 @@ with tabs[3]:
                                  labels={"karyotype": _("caryotype", "karyotype")},
                                  title=_(f"{gene} dans les hiPSC isogéniques (log2 CPM)",
                                          f"{gene} in isogenic hiPSCs (log2 CPM)")), width="stretch")
+    if not (X is not None and gene in X.index):
+        st.info(_("Gène non mesuré dans les hiPSC isogéniques (GSE145079) : pas de graphique caryotype pour ce gène.",
+                  "Gene not measured in the isogenic hiPSCs (GSE145079): no karyotype plot for this gene."))
     if de_c is not None:
         st.dataframe(de_c[de_c.gene == gene][["contrast", "logFC", "t", "padj", "significant"]])
     if xdos is not None:
@@ -218,6 +315,13 @@ with tabs[4]:
                       title=_(f"{gene} : graphique d'interaction (lignes non parallèles = interaction)",
                               f"{gene}: interaction plot (non-parallel lines = interaction)"))
         st.plotly_chart(fig, width="stretch")
+    if not (X is not None and gene in X.index):
+        st.info(_("Ce gène n'est pas dans le modèle murin à quatre génotypes (pas d'orthologue souris 1:1, ou non exprimé "
+                  "dans le foie / le tissu adipeux). Pour la question hormone vs chromosome, voir l'onglet Chromosomes "
+                  "(humain) et la synthèse de la vue d'ensemble ; essayez ESR1, AR ou DDX3X pour un exemple complet.",
+                  "This gene is not in the four-core-genotypes mouse model (no 1:1 mouse ortholog, or not expressed in "
+                  "liver / adipose). For hormone vs chromosome see the Chromosomes tab (human) and the overview summary; "
+                  "try ESR1, AR or DDX3X for a complete example."))
     if fcg is not None:
         st.dataframe(fcg[fcg.gene == gene].filter(regex="tissue|padj_|frac_|dominant"), width="stretch")
     if fcg_coef is not None:
@@ -252,6 +356,11 @@ with tabs[5]:
                                       "node colour = GTEx sex bias (red = yes)"))
             st.plotly_chart(fig, width="stretch")
             st.dataframe(sub)
+        else:
+            st.info(_("Aucun lien répertorié pour ce gène (ni TF→cible, ni ESR1 ChIP-seq, ni co-expression forte). "
+                      "Essayez ESR1 ou un gène très étudié.",
+                      "No link recorded for this gene (no TF→target, ESR1 ChIP-seq or strong co-expression). "
+                      "Try ESR1 or a well-studied gene."))
 
 # ------------------------------------------------------------------ 7. IA explicable
 with tabs[6]:
@@ -350,6 +459,9 @@ for SHAP interpretation. The model **prioritises hypotheses**; it demonstrates n
         st.plotly_chart(px.pie(shap_fam, names=shap_fam.columns[0], values="share",
                                title=_("Part de l'importance SHAP par famille de facteurs",
                                        "Share of SHAP importance by factor family")), width="stretch")
+    if shap_v is not None and gene not in set(shap_v.gene):
+        st.info(_("Ce gène n'est pas dans le graphe d'apprentissage : pas d'explication SHAP locale.",
+                  "This gene is not in the training graph: no local SHAP explanation."))
     if shap_v is not None and gene in set(shap_v.gene):
         s = shap_v.set_index("gene").loc[gene].sort_values(key=np.abs, ascending=False).head(15)
         st.plotly_chart(px.bar(x=s.values, y=s.index, orientation="h",
@@ -368,6 +480,11 @@ with tabs[7]:
                                            f"{gene}: counterfactual effect estimated by the CVAE (log2)"),
                                    labels={"effect": _("effet", "effect"), "tissue": _("tissu", "tissue")}),
                             width="stretch")
+        if not len(c):
+            st.info(_("Ce gène n'est pas dans le CVAE (modélisé uniquement pour les gènes à orthologue souris 1:1 exprimés). "
+                      "Le classement ci-dessous reste consultable.",
+                      "This gene is not in the CVAE (modelled only for expressed 1:1 mouse orthologs). "
+                      "The ranking below remains available."))
         eff = st.selectbox(_("Top gènes pour l'effet", "Top genes for the effect"), sorted(cvae.effect.unique()))
         top = cvae[cvae.effect == eff].assign(a=lambda d: d.delta_log2.abs()).nlargest(30, "a")
         st.dataframe(top[["gene", "tissue", "delta_log2"]])
@@ -419,7 +536,7 @@ individual ground truth. Validation is therefore **indirect**, through three che
 **Limites à citer.**
 - L'accord avec le modèle linéaire montre une **cohérence interne** (mêmes données), pas une validation externe
   indépendante.
-- L'effet gonadique est très bien reproduit (r ≈ 0,95) ; l'effet chromosomique XX → XY l'est le moins (r = 0,61–0,74),
+- L'effet gonadique est très bien reproduit (r ≈ 0,97) ; l'effet chromosomique XX → XY l'est le moins (r = 0,63–0,71),
   logiquement : il est minuscule dans ces données (6–8 gènes significatifs).
 - La **pente < 1** indique que le CVAE **sous-estime l'amplitude** des effets (rétrécissement dû à la régularisation) :
   utiliser les classements et les signes, pas les valeurs absolues.
@@ -427,7 +544,7 @@ individual ground truth. Validation is therefore **indirect**, through three che
 """, """
 **Limitations to state.**
 - Agreement with the linear model shows **internal consistency** (same data), not independent external validation.
-- The gonadal effect is reproduced very well (r ≈ 0.95); the XX → XY chromosomal effect least well (r = 0.61–0.74),
+- The gonadal effect is reproduced very well (r ≈ 0.97); the XX → XY chromosomal effect least well (r = 0.63–0.71),
   as expected: it is tiny in these data (6–8 significant genes).
 - A **slope < 1** means the CVAE **underestimates effect size** (shrinkage from regularisation): use rankings and
   signs, not absolute values.

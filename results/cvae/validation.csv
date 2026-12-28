@@ -1,9 +1,9 @@
 tissue,effect,n_genes,pearson_r_vs_linear
-inguinal adipose,chrom_XX_to_XY,2474,0.612
-inguinal adipose,gonad_ov_to_testes,2474,0.962
-inguinal adipose,hormone_none_to_E2,2474,0.851
-inguinal adipose,hormone_none_to_T,2474,0.72
-liver,chrom_XX_to_XY,2835,0.742
-liver,gonad_ov_to_testes,2835,0.951
-liver,hormone_none_to_E2,2835,0.847
-liver,hormone_none_to_T,2835,0.879
+inguinal adipose,chrom_XX_to_XY,3511,0.634
+inguinal adipose,gonad_ov_to_testes,3511,0.981
+inguinal adipose,hormone_none_to_E2,3511,0.882
+inguinal adipose,hormone_none_to_T,3511,0.631
+liver,chrom_XX_to_XY,3471,0.714
+liver,gonad_ov_to_testes,3471,0.966
+liver,hormone_none_to_E2,3471,0.823
+liver,hormone_none_to_T,3471,0.933

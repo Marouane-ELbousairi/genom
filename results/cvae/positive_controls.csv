@@ -1,5 +1,5 @@
 tissue,gene,expected_sign,delta_log2,ok
-inguinal adipose,DDX3Y,1,1.503,True
-inguinal adipose,XIST,-1,-0.683,True
-liver,DDX3Y,1,1.661,True
-liver,XIST,-1,-0.562,True
+inguinal adipose,DDX3Y,1,1.727,True
+inguinal adipose,XIST,-1,-0.764,True
+liver,DDX3Y,1,1.668,True
+liver,XIST,-1,-0.575,True
