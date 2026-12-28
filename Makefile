@@ -45,6 +45,7 @@ gnn:            ## Outil C — GAT vs GCN vs XGBoost + SHAP
 
 cvae:           ## Outil E — VAE conditionnel (GPU Apple MPS)
 	$(PY) src/e_cvae/11_cvae.py --device mps --epochs 400
+	$(PY) src/e_cvae/13_validate_cvae.py
 
 powerbi:        ## Outil D — export CSV pour Power BI
 	$(PY) src/d_powerbi/12_export_powerbi.py

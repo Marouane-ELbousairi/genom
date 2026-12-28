@@ -235,7 +235,7 @@ plus les valeurs SHAP locales par gène. Côté GAT, les poids d'attention par a
 ils disent quels voisins le modèle a jugés informatifs.
 
 **Résultats obtenus** (17 660 nœuds, 41 435 arêtes : 28 743 TF→cible, 11 322 co-expression,
-1 370 ESR1 ; 6 050 gènes étiquetés dont 2,8 % positifs ; 3 graines) :
+1 370 ESR1 ; 6 050 gènes étiquetés dont 2,8 % positifs ; 3 graines dans `metrics.csv`, le script en lance 5 par défaut) :
 
 | Modèle | AUROC | AUPRC |
 |---|---|---|
@@ -285,6 +285,13 @@ contrefactuels et les coefficients du modèle linéaire de l'étape 5. Corrélat
 | rien → testostérone | 0,88 | 0,72 |
 | rien → œstradiol | 0,85 | 0,85 |
 | XX → XY | 0,74 | 0,61 |
+
+**Validation étendue** (`13_validate_cvae.py` → `validation_extended.csv`, `positive_controls.csv`) : en plus du
+r de Pearson, concordance de signe (79–89 % des gènes ; 92–100 % parmi les 10 % d'effets linéaires les plus forts),
+recouvrement des 100 gènes les plus touchés (35–85) et pente de régression (0,18–0,72 : le CVAE **sous-estime
+l'amplitude** des effets, il faut lire classements et signes). Contrôles positifs XX→XY : *DDX3Y* monte (+1,5 à
++1,7 log2) et *XIST* baisse (−0,6 à −0,7) dans les deux tissus. Limite : cet accord est une cohérence interne (mêmes
+souris), pas une validation externe.
 
 Le CVAE retrouve donc les effets du modèle linéaire sans en avoir la formule : c'est le
 garde-fou qui autorise à présenter ses contrefactuels. La corrélation plus faible pour XX→XY
