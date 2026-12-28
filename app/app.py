@@ -96,22 +96,22 @@ def gene_sets() -> dict:
 def coverage_rows(gn: str) -> list[tuple[str, bool, str]]:
     cs = gene_sets()
     return [
-        (_("Sexe, données humaines (onglet 2)", "Sex, human data (tab 2)"), gn in cs["sex"],
+        (_("Sexe, données humaines (onglet 3)", "Sex, human data (tab 3)"), gn in cs["sex"],
          _("gène non retenu : trop peu exprimé pour être testé", "gene not retained: expressed too weakly to be tested")),
-        (_("Hormones (onglet 3)", "Hormones (tab 3)"), gn in cs["hormone"],
+        (_("Hormones (onglet 4)", "Hormones (tab 4)"), gn in cs["hormone"],
          _("gène non retenu dans les jeux de données hormonaux", "gene not retained in the hormone datasets")),
-        (_("Chromosomes, hiPSC (onglet 4)", "Chromosomes, hiPSC (tab 4)"), gn in cs["chrom"],
+        (_("Chromosomes, hiPSC (onglet 5)", "Chromosomes, hiPSC (tab 5)"), gn in cs["chrom"],
          _("gène non mesuré dans les hiPSC isogéniques", "gene not measured in the isogenic hiPSCs")),
-        (_("Hormone × chromosome, souris FCG (onglet 5)", "Hormone × chromosome, mouse FCG (tab 5)"), gn in cs["fcg"],
+        (_("Hormone × chromosome, souris FCG (onglet 6)", "Hormone × chromosome, mouse FCG (tab 6)"), gn in cs["fcg"],
          _("pas d'orthologue souris 1:1, ou gène non exprimé dans le foie / le tissu adipeux (seuls 2 tissus murins)",
            "no 1:1 mouse ortholog, or gene not expressed in liver / adipose (only 2 mouse tissues)")),
-        (_("Réseau de régulation (onglet 6)", "Regulatory network (tab 6)"), gn in cs["net"],
+        (_("Réseau de régulation (onglet 7)", "Regulatory network (tab 7)"), gn in cs["net"],
          _("aucun lien TF→cible, ESR1 ChIP-seq ou co-expression répertorié", "no TF→target, ESR1 ChIP-seq or co-expression link recorded")),
-        (_("IA explicable (onglet 7)", "Explainable AI (tab 7)"), gn in cs["shap"],
+        (_("IA explicable (onglet 8)", "Explainable AI (tab 8)"), gn in cs["shap"],
          _("gène absent du graphe d'apprentissage", "gene absent from the training graph")),
-        (_("CVAE contrefactuel (onglet 8)", "Counterfactual CVAE (tab 8)"), gn in cs["cvae"],
+        (_("CVAE contrefactuel (onglet 9)", "Counterfactual CVAE (tab 9)"), gn in cs["cvae"],
          _("le CVAE n'est entraîné que sur les gènes ayant un orthologue souris 1:1 et exprimés", "the CVAE is trained only on 1:1 mouse orthologs that are expressed")),
-        (_("Enrichissements (onglet 9)", "Enrichment (tab 9)"), gn in cs["enr"],
+        (_("Enrichissements (onglet 10)", "Enrichment (tab 10)"), gn in cs["enr"],
          _("appartient à aucune voie significative parmi les listes de gènes analysées (normal pour la plupart des gènes)",
            "in no significant pathway among the analysed gene lists (normal for most genes)")),
     ]
@@ -159,6 +159,86 @@ def synthesis(gn: str) -> list[str]:
     return out
 
 
+
+# ------------------------------------------------------------------ intégration hormones × chromosomes × maladie
+AXES = {"sex": ("Sexe (F − H)", "Sex (F − M)"), "hormone": ("Hormones", "Hormones"),
+        "chrom": ("Chromosomes (hiPSC)", "Chromosomes (hiPSC)"), "disease": ("Maladie (athérosclérose)", "Disease (atherosclerosis)"),
+        "sexdis": ("Sexe × maladie", "Sex × disease"), "oe": ("Gènes de maladie (surexpression)", "Disease genes (overexpression)")}
+
+
+def ax(k: str) -> str:
+    return _(*AXES[k])
+
+
+@st.cache_data
+def evidence_long() -> pd.DataFrame:
+    """Tous les contrastes humains au même format : axe, étiquette, logFC, se, significant."""
+    parts = []
+    if de_sex is not None:
+        d = de_sex.copy()
+        d["axis"] = np.select([d.contrast == "plaque_vs_intact", d.contrast == "plaque_effect_female_minus_male"],
+                              ["disease", "sexdis"], "sex")
+        d["label"] = d.dataset + " · " + d.contrast
+        parts.append(d[["gene", "axis", "label", "logFC", "se", "padj", "significant"]])
+    if de_h is not None:
+        d = de_h.copy()
+        d["axis"] = np.where(d.dataset == "GSE287081", "oe", "hormone")
+        d["label"] = d.dataset + " · " + d.cell_type + " · " + d.contrast
+        parts.append(d[["gene", "axis", "label", "logFC", "se", "padj", "significant"]])
+    if de_c is not None:
+        d = de_c.copy()
+        d["axis"], d["label"] = "chrom", d.dataset + " · " + d.contrast
+        parts.append(d[["gene", "axis", "label", "logFC", "se", "padj", "significant"]])
+    return pd.concat(parts, ignore_index=True)
+
+
+@st.cache_data
+def global_flags() -> pd.DataFrame:
+    """Un drapeau booléen par gène et par axe (définitions affichées à l'écran)."""
+    ev = evidence_long()
+    gt = ev[ev.label.str.startswith("GTEx") & (ev.axis == "sex")]
+    f = pd.DataFrame({"sex": gt.groupby("gene").significant.sum() >= 2})
+    h = ev[ev.axis == "hormone"]
+    f["E2"] = h[h.label.str.contains("E2")].groupby("gene").significant.any()
+    f["androgen"] = h[h.label.str.contains("DHT|R1881|Testo")].groupby("gene").significant.any()
+    f["chrom"] = ev[ev.axis == "chrom"].groupby("gene").significant.any()
+    f["disease"] = ev[ev.axis == "disease"].groupby("gene").significant.any()
+    f["sexdis"] = ev[ev.axis == "sexdis"].groupby("gene").significant.any()
+    f["oe"] = ev[ev.axis == "oe"].groupby("gene").significant.any()
+    return f
+
+
+@st.cache_data
+def overlap_table() -> pd.DataFrame:
+    from scipy.stats import fisher_exact
+    f = global_flags()
+    pairs = [("sex", "E2"), ("sex", "androgen"), ("sex", "chrom"), ("sex", "disease"), ("sex", "sexdis"),
+             ("E2", "disease"), ("androgen", "disease"), ("chrom", "disease")]
+    rows = []
+    for a, b in pairs:
+        u = f[[a, b]].dropna().astype(bool)
+        x, y = u[a], u[b]
+        t = [[(x & y).sum(), (x & ~y).sum()], [(~x & y).sum(), (~x & ~y).sum()]]
+        o, p = fisher_exact(t) if min(map(min, t)) >= 0 and x.sum() and y.sum() else (np.nan, np.nan)
+        rows.append(dict(a=a, b=b, n=len(u), n_a=int(x.sum()), n_b=int(y.sum()), both=int((x & y).sum()),
+                         expected=float(x.sum() * y.sum() / len(u)), OR=o, p=p))
+    return pd.DataFrame(rows)
+
+
+def verdict_axis(gn: str, key: str) -> tuple[str, str]:
+    """(badge, phrase) pour un axe donné."""
+    ev = evidence_long()
+    e = ev[(ev.gene == gn) & (ev.axis == key)]
+    if not len(e):
+        return "⚪", _("non mesuré", "not measured")
+    sg = e[e.significant]
+    if not len(sg):
+        return "➖", _(f"aucun effet significatif ({len(e)} contraste(s))", f"no significant effect ({len(e)} contrast(s))")
+    top = sg.loc[sg.logFC.abs().idxmax()]
+    arrow = "↑" if top.logFC > 0 else "↓"
+    return "🟢", _(f"{len(sg)}/{len(e)} significatif(s) ; le plus fort {arrow} {top.logFC:+.2f} log2 ({top.label.split(' · ')[-1]})",
+                   f"{len(sg)}/{len(e)} significant; strongest {arrow} {top.logFC:+.2f} log2 ({top.label.split(' · ')[-1]})")
+
 # ------------------------------------------------------------------ barre latérale
 st.sidebar.title(_("🧬 Explorateur de gènes", "🧬 Gene explorer"))
 default = all_genes.index("KDM6A") if "KDM6A" in all_genes else 0
@@ -170,7 +250,8 @@ if fcg is not None and gene in set(fcg.gene):
     for _i, r in row.iterrows():
         st.sidebar.write(f"{r.tissue} : `{r.dominant_factor}`")
 
-tabs = st.tabs([_("Vue d'ensemble", "Overview"), _("Sexe (humain)", "Sex (human)"), _("Hormones", "Hormones"),
+tabs = st.tabs([_("Vue d'ensemble", "Overview"), _("Intégration & maladie", "Integration & disease"),
+                _("Sexe (humain)", "Sex (human)"), _("Hormones", "Hormones"),
                 _("Chromosomes", "Chromosomes"), _("Hormone × chromosome", "Hormone × chromosome"),
                 _("Réseau", "Network"), _("IA explicable", "Explainable AI"),
                 _("CVAE contrefactuel", "Counterfactual CVAE"), _("Enrichissements", "Enrichment")])
@@ -239,13 +320,147 @@ with tabs[0]:
                 f"{fcg.gene.nunique():,} of the 9,917 measured genes are covered."))
             st.caption(_("Essayez ESR1, AR ou DDX3X pour voir la décomposition complète.",
                          "Try ESR1, AR or DDX3X to see a full decomposition."))
-            st.info(_("Les huit autres onglets restent complets pour ce gène : ils reposent sur les "
+            st.info(_("Les autres onglets humains restent complets pour ce gène : ils reposent sur les "
                       "données humaines, qui ne dépendent pas de cet appariement.",
-                      "The other eight tabs remain complete for this gene: they rely on human data, which "
+                      "The other human-data tabs remain complete for this gene: they rely on human data, which "
                       "do not depend on this ortholog mapping."))
 
-# ------------------------------------------------------------------ 2. sexe
+# ------------------------------------------------------------------ 1b. intégration & maladie
 with tabs[1]:
+    st.header(_("Hormones × chromosomes × maladie : que montrent les données ?",
+                "Hormones × chromosomes × disease: what do the data show?"))
+    st.markdown(_(
+        "Cet onglet met **côte à côte, pour le gène choisi puis pour l'ensemble des gènes**, les quatre questions de l'étude : "
+        "la différence entre sexes, la réponse aux **hormones**, l'effet du **complément chromosomique** (XX/XY/XXY/X0) et le lien "
+        "avec la **maladie** (plaque d'athérosclérose, gènes PLVAP/FAM110D). Ce sont des **associations observées**, pas des causes.",
+        "This tab puts side by side, **for the chosen gene and then for all genes**, the four questions of the study: "
+        "sex differences, **hormone** response, effect of the **sex-chromosome complement** (XX/XY/XXY/X0) and link with "
+        "**disease** (atherosclerotic plaque, PLVAP/FAM110D genes). These are **observed associations**, not causes."))
+
+    st.subheader(_(f"1. {gene} : les axes côte à côte", f"1. {gene}: the axes side by side"))
+    cols = st.columns(4)
+    for col, k in zip(cols, ("sex", "hormone", "chrom", "disease")):
+        b, ph = verdict_axis(gene, k)
+        col.markdown(f"**{b} {ax(k)}**  \n{ph}")
+    b2, ph2 = verdict_axis(gene, "sexdis")
+    b3, ph3 = verdict_axis(gene, "oe")
+    st.markdown(f"**{b2} {ax('sexdis')}** : {ph2}  \n**{b3} {ax('oe')}** : {ph3}")
+    st.caption(_("🟢 effet significatif · ➖ testé, rien de significatif · ⚪ gène non mesuré. Un « ➖ » est une information : "
+                 "le gène a été testé et ne bouge pas.",
+                 "🟢 significant effect · ➖ tested, nothing significant · ⚪ gene not measured. A “➖” is information: "
+                 "the gene was tested and does not move."))
+
+    ev = evidence_long()
+    eg = ev[ev.gene == gene].copy()
+    if len(eg):
+        eg["axe"] = eg.axis.map(lambda k: ax(k))
+        eg["ci"] = 1.96 * eg.se
+        eg["label"] = eg.label.str.replace("_vs_", " vs ")
+        order = [ax(k) for k in ("sex", "hormone", "chrom", "disease", "sexdis", "oe")]
+        eg["axe"] = pd.Categorical(eg.axe, order, ordered=True)
+        eg = eg.sort_values(["axe", "label"])
+        fig = px.scatter(eg, x="logFC", y="label", color="axe", symbol="significant", error_x="ci",
+                         symbol_map={True: "diamond", False: "circle-open"},
+                         category_orders={"label": list(eg.label)[::-1]}, height=max(420, 22 * len(eg) + 140),
+                         labels={"logFC": "log2FC", "label": "", "axe": _("axe", "axis"), "significant": _("significatif", "significant")},
+                         title=_(f"{gene} : tous les effets humains mesurés (log2FC ± IC 95 %)",
+                                 f"{gene}: all human effects measured (log2FC ± 95% CI)"))
+        fig.add_vline(x=0, line_dash="dot")
+        st.plotly_chart(fig, width="stretch")
+        st.caption(_("Losange plein = significatif (padj < 0,05). Sexe : positif = plus exprimé chez les femmes. "
+                     "Hormone : positif = monte après traitement. Chromosomes : lu par rapport au premier caryotype du nom "
+                     "(XY_vs_XX : positif = plus haut en XY). Maladie : positif = plus haut dans la plaque.",
+                     "Filled diamond = significant (padj < 0.05). Sex: positive = higher in females. Hormone: positive = "
+                     "goes up after treatment. Chromosomes: read against the second karyotype in the name "
+                     "(XY_vs_XX: positive = higher in XY). Disease: positive = higher in plaque."))
+        # convergence hormone ↔ sexe
+        se = eg[(eg.axis == "sex") & eg.label.str.startswith("GTEx")]
+        he = eg[(eg.axis == "hormone") & eg.label.str.contains("E2")]
+        if len(se) and len(he) and se.significant.any() and he.significant.any():
+            same = np.sign(se.logFC.mean()) == np.sign(he[he.significant].logFC.mean())
+            st.success(_("Convergence : l'œstradiol pousse ce gène **dans le même sens** que la différence femmes − hommes.",
+                         "Convergence: oestradiol moves this gene **in the same direction** as the female − male difference.")
+                       if same else
+                       _("Divergence : l'œstradiol pousse ce gène **dans le sens opposé** à la différence femmes − hommes.",
+                         "Divergence: oestradiol moves this gene **in the opposite direction** to the female − male difference."))
+
+    st.subheader(_("2. L'ensemble des gènes : ces axes se recoupent-ils ?", "2. All genes: do these axes overlap?"))
+    fl = global_flags()
+    cnt = pd.DataFrame({
+        _("axe", "axis"): [_("Biaisé par le sexe (≥ 2 tissus GTEx)", "Sex-biased (≥ 2 GTEx tissues)"),
+                           _("Répond à l'œstradiol", "Responds to oestradiol"), _("Répond aux androgènes", "Responds to androgens"),
+                           _("Diffère selon le caryotype (hiPSC)", "Differs by karyotype (hiPSC)"),
+                           _("Change dans la plaque (vs tissu intact)", "Changes in plaque (vs intact tissue)"),
+                           _("Réponse à la plaque différente F/H", "Plaque response differs F/M")],
+        _("gènes significatifs", "significant genes"): [int(fl[c].sum()) for c in ("sex", "E2", "androgen", "chrom", "disease", "sexdis")],
+        _("gènes testés", "genes tested"): [int(fl[c].notna().sum()) for c in ("sex", "E2", "androgen", "chrom", "disease", "sexdis")]})
+    st.dataframe(cnt, width="stretch", hide_index=True)
+    nm = {"sex": _("sexe", "sex"), "E2": _("œstradiol", "oestradiol"), "androgen": _("androgènes", "androgens"),
+          "chrom": _("caryotype", "karyotype"), "disease": _("plaque", "plaque"), "sexdis": _("réponse F/H à la plaque", "F/M plaque response")}
+    ot = overlap_table()
+    ot_show = pd.DataFrame({
+        _("croisement", "pair"): [f"{nm[a]} × {nm[b]}" for a, b in zip(ot.a, ot.b)],
+        _("en commun", "shared"): ot.both,
+        _("attendu au hasard", "expected by chance"): ot.expected.round(1),
+        _("odds ratio", "odds ratio"): ot.OR.round(2),
+        "p (Fisher)": [f"{p:.1e}" if pd.notna(p) else "—" for p in ot.p],
+        _("lecture", "reading"): [(_("recoupement net", "clear overlap") if (pd.notna(p) and p < 0.001 and o > 1) else
+                                   _("indice faible (non corrigé pour les 8 tests)", "weak hint (not corrected for the 8 tests)")
+                                   if (pd.notna(p) and p < 0.05 and o > 1) else
+                                   _("pas de lien démontré", "no demonstrated link")) for o, p in zip(ot.OR, ot.p)]})
+    st.dataframe(ot_show, width="stretch", hide_index=True)
+    st.markdown(_(
+        "**Comment lire ce tableau.** « Attendu au hasard » est le nombre de gènes communs si les deux listes étaient indépendantes. "
+        "Un recoupement net n'existe que si « en commun » dépasse nettement cette valeur (odds ratio ≫ 1, p faible).\n\n"
+        "**Ce que les données disent, honnêtement :**\n"
+        "- **Sexe ↔ chromosomes** : fort recoupement, porté par les gènes du X qui échappent à l'inactivation. "
+        "C'est la partie chromosomique de la différence entre sexes.\n"
+        "- **Sexe ↔ hormones** : peu ou pas de recoupement mesurable ici. Les expériences hormonales sont faites **in vitro** "
+        "sur d'autres types cellulaires et peu de gènes y sont significatifs : cela ne prouve pas l'absence d'effet hormonal.\n"
+        "- **Maladie** : la plaque modifie des milliers de gènes, mais ceux-ci ne sont pas particulièrement les gènes biaisés par le sexe. "
+        "Aucune réponse à la plaque différente entre femmes et hommes n'est significative : le jeu de données ne compte que "
+        "**6 femmes pour 26 hommes** (32 patients), donc la puissance est faible (absence de preuve ≠ preuve d'absence).",
+        "**How to read this table.** “Expected by chance” is the number of shared genes if the two lists were independent. "
+        "A clear overlap exists only if “shared” clearly exceeds it (odds ratio ≫ 1, low p).\n\n"
+        "**What the data say, honestly:**\n"
+        "- **Sex ↔ chromosomes**: strong overlap, driven by X-linked genes escaping inactivation. This is the chromosomal "
+        "part of the sex difference.\n"
+        "- **Sex ↔ hormones**: little or no measurable overlap here. Hormone experiments are **in vitro** on other cell "
+        "types and few genes are significant: this does not prove the absence of a hormonal effect.\n"
+        "- **Disease**: plaque changes thousands of genes, but they are not particularly the sex-biased genes. No plaque "
+        "response differing between women and men is significant: the dataset has only **6 women vs 26 men** (32 patients), so power is "
+        "low (absence of evidence ≠ evidence of absence)."))
+
+    st.subheader(_("3. Gènes convergents (plusieurs axes à la fois)", "3. Convergent genes (several axes at once)"))
+    axes_c = fl[["sex", "E2", "androgen", "chrom", "disease"]].fillna(False).astype(bool)
+    axes_c["hormone"] = axes_c.E2 | axes_c.androgen
+    sc = axes_c[["sex", "hormone", "chrom", "disease"]].sum(axis=1)
+    top = axes_c.loc[sc[sc >= 2].sort_values(ascending=False).index, ["sex", "hormone", "chrom", "disease"]]
+    top.insert(0, _("nb d'axes", "n axes"), sc[top.index])
+    top.columns = [top.columns[0], ax("sex"), ax("hormone"), ax("chrom"), ax("disease")]
+    st.caption(_(f"{len(top)} gènes touchent au moins 2 axes ; {int((sc >= 3).sum())} en touchent 3 ou plus. Pistes à discuter, à vérifier biologiquement.",
+                 f"{len(top)} genes hit at least 2 axes; {int((sc >= 3).sum())} hit 3 or more. Leads to discuss, to be verified biologically."))
+    st.dataframe(top.replace({True: "✅", False: ""}), width="stretch")
+
+    with st.expander(_("📚 Quelles données renseignent la maladie ?", "📚 Which data inform disease?")):
+        st.markdown(_(
+            "- **GSE43292** : plaque carotidienne vs tissu intact du même patient (64 échantillons = 32 patients appariés : 6 femmes, 26 hommes). Donne l'effet de la maladie "
+            "et, par interaction, sa différence selon le sexe.\n"
+            "- **GSE287081** : surexpression de PLVAP ou FAM110D (gènes liés à l'athérosclérose) dans des cellules endothéliales aortiques humaines : "
+            "montre quels gènes ces facteurs de maladie dérégulent.\n"
+            "- **GSE171709** : œstradiol sur progéniteurs endothéliaux / musculaires lisses (types cellulaires de la plaque).\n"
+            "- **GSE193817** : cellules musculaires lisses aortiques de 151 donneurs (différence de sexe).\n"
+            "- Dans l'onglet *IA explicable*, les variables d'athérosclérose pèsent le plus dans le modèle (≈ 67 % de l'importance SHAP).",
+            "- **GSE43292**: carotid plaque vs intact tissue from the same patient (64 samples = 32 paired patients: 6 women, 26 men). Gives the disease effect "
+            "and, by interaction, how it differs by sex.\n"
+            "- **GSE287081**: PLVAP or FAM110D overexpression (atherosclerosis-linked genes) in human aortic endothelial cells: "
+            "shows which genes these disease factors deregulate.\n"
+            "- **GSE171709**: oestradiol on endothelial / smooth-muscle progenitors (plaque cell types).\n"
+            "- **GSE193817**: aortic smooth-muscle cells from 151 donors (sex difference).\n"
+            "- In the *Explainable AI* tab, atherosclerosis features carry the most weight in the model (≈ 67% of SHAP importance)."))
+
+# ------------------------------------------------------------------ 2. sexe
+with tabs[2]:
     if de_sex is not None:
         g = de_sex[de_sex.gene == gene].copy()
         g["label"] = g.dataset + " · " + g.contrast
@@ -266,7 +481,7 @@ with tabs[1]:
         st.dataframe(g[["dataset", "contrast", "logFC", "t", "padj", "significant"]], width="stretch")
 
 # ------------------------------------------------------------------ 3. hormones
-with tabs[2]:
+with tabs[3]:
     if de_h is not None:
         h = de_h[de_h.gene == gene].copy()
         h["label"] = h.dataset + " · " + h.cell_type + " · " + h.contrast
@@ -281,7 +496,7 @@ with tabs[2]:
                                            color_continuous_scale="Viridis"), width="stretch")
 
 # ------------------------------------------------------------------ 4. chromosomes
-with tabs[3]:
+with tabs[4]:
     X, m = expr("GSE145079")
     if X is not None and gene in X.index:
         d = pd.DataFrame({"expr": X.loc[gene, m.index].values, "karyotype": m.sex_chrom.values})
@@ -305,7 +520,7 @@ with tabs[3]:
         st.plotly_chart(fig, width="stretch")
 
 # ------------------------------------------------------------------ 5. interaction FCG
-with tabs[4]:
+with tabs[5]:
     X, m = expr("GSE176033")
     if X is not None and gene in X.index:
         d = m.assign(expr=X.loc[gene, m.index].values)
@@ -328,7 +543,7 @@ with tabs[4]:
         st.dataframe(fcg_coef[fcg_coef.gene == gene][["tissue", "coef", "logFC", "padj"]])
 
 # ------------------------------------------------------------------ 6. réseau
-with tabs[5]:
+with tabs[6]:
     if edges is not None:
         sub = edges[(edges.src == gene) | (edges.dst == gene)]
         st.write(_(f"{len(sub)} voisins directs ({sub.etype.value_counts().to_dict()})",
@@ -363,7 +578,7 @@ with tabs[5]:
                       "Try ESR1 or a well-studied gene."))
 
 # ------------------------------------------------------------------ 7. IA explicable
-with tabs[6]:
+with tabs[7]:
     if metrics is not None:
         n_seeds = metrics.seed.nunique()
         st.subheader(_(f"Comparaison des modèles (ensemble de test, {n_seeds} graines)",
@@ -471,7 +686,7 @@ for SHAP interpretation. The model **prioritises hypotheses**; it demonstrates n
                         width="stretch")
 
 # ------------------------------------------------------------------ 8. CVAE
-with tabs[7]:
+with tabs[8]:
     if cvae is not None:
         c = cvae[cvae.gene == gene]
         if len(c):
@@ -536,7 +751,7 @@ individual ground truth. Validation is therefore **indirect**, through three che
 **Limites à citer.**
 - L'accord avec le modèle linéaire montre une **cohérence interne** (mêmes données), pas une validation externe
   indépendante.
-- L'effet gonadique est très bien reproduit (r ≈ 0,97) ; l'effet chromosomique XX → XY l'est le moins (r = 0,63–0,71),
+- L'effet gonadique est très bien reproduit (r ≈ 0,96–0,97) ; l'effet chromosomique XX → XY l'est le moins (r = 0,64–0,68),
   logiquement : il est minuscule dans ces données (6–8 gènes significatifs).
 - La **pente < 1** indique que le CVAE **sous-estime l'amplitude** des effets (rétrécissement dû à la régularisation) :
   utiliser les classements et les signes, pas les valeurs absolues.
@@ -544,7 +759,7 @@ individual ground truth. Validation is therefore **indirect**, through three che
 """, """
 **Limitations to state.**
 - Agreement with the linear model shows **internal consistency** (same data), not independent external validation.
-- The gonadal effect is reproduced very well (r ≈ 0.97); the XX → XY chromosomal effect least well (r = 0.63–0.71),
+- The gonadal effect is reproduced very well (r ≈ 0.96–0.97); the XX → XY chromosomal effect least well (r = 0.64–0.68),
   as expected: it is tiny in these data (6–8 significant genes).
 - A **slope < 1** means the CVAE **underestimates effect size** (shrinkage from regularisation): use rankings and
   signs, not absolute values.
@@ -558,7 +773,7 @@ individual ground truth. Validation is therefore **indirect**, through three che
                         width="stretch")
 
 # ------------------------------------------------------------------ 9. enrichissements
-with tabs[8]:
+with tabs[9]:
     if enr is not None:
         q = st.selectbox(_("Liste de gènes", "Gene list"), sorted(enr["query"].unique()))
         e = enr[enr["query"] == q].sort_values("Adjusted P-value").head(25)

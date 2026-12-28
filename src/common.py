@@ -64,16 +64,32 @@ def gene_annotation() -> pd.DataFrame:
     return df
 
 
-def mouse_to_human() -> pd.DataFrame:
-    """Orthologues 1:1 souris -> humain (MGI HOM_MouseHumanSequence)."""
+def mouse_to_human(fallback: bool = True) -> pd.DataFrame:
+    """Correspondance souris -> humain (MGI HOM_MouseHumanSequence). Colonnes : mouse, human, method.
+
+    method = "1:1"    : orthologue strict (relation 1:1 dans MGI), prioritaire.
+    method = "symbol" : repli (fallback=True) pour les gènes souris SANS relation 1:1 : le symbole souris, mis en
+                        majuscules, est identique à un symbole humain encore non utilisé. Moins rigoureux qu'un
+                        orthologue 1:1 (risque de paralogue) : à signaler dans toute interprétation.
+    """
     t = pd.read_csv(RAW / "ref" / "HOM_MouseHumanSequence.rpt", sep="\t", dtype=str)
     key = "DB Class Key"
     m = t[t["Common Organism Name"].str.startswith("mouse")][[key, "Symbol"]].rename(columns={"Symbol": "mouse"})
     h = t[t["Common Organism Name"] == "human"][[key, "Symbol"]].rename(columns={"Symbol": "human"})
     mh = m.merge(h, on=key)
     # garder uniquement les relations 1:1
-    mh = mh[~mh.mouse.duplicated(keep=False) & ~mh.human.duplicated(keep=False)]
-    return mh[["mouse", "human"]]
+    strict = mh[~mh.mouse.duplicated(keep=False) & ~mh.human.duplicated(keep=False)][["mouse", "human"]].copy()
+    strict["method"] = "1:1"
+    if not fallback:
+        return strict
+    human_syms = set(h.human)
+    used_h, used_m = set(strict.human), set(strict.mouse)
+    cand = pd.DataFrame({"mouse": sorted(set(m.mouse) - used_m)})
+    cand["human"] = cand.mouse.str.upper()
+    cand = cand[cand.human.isin(human_syms) & ~cand.human.isin(used_h)]
+    cand = cand[~cand.human.duplicated(keep=False)]  # deux souris -> un même humain : ambigu, on écarte
+    cand["method"] = "symbol"
+    return pd.concat([strict, cand], ignore_index=True)
 
 
 def ensembl_to_symbol(df: pd.DataFrame, agg: str = "sum") -> pd.DataFrame:

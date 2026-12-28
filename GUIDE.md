@@ -281,15 +281,15 @@ contrefactuels et les coefficients du modèle linéaire de l'étape 5. Corrélat
 
 | Effet contrefactuel | Foie | Tissu adipeux |
 |---|---|---|
-| ovaires → testicules | **0,97** | **0,98** |
-| rien → testostérone | 0,93 | 0,63 |
-| rien → œstradiol | 0,82 | 0,88 |
-| XX → XY | 0,71 | 0,63 |
+| ovaires → testicules | **0,96** | **0,97** |
+| rien → testostérone | 0,91 | 0,56 |
+| rien → œstradiol | 0,83 | 0,87 |
+| XX → XY | 0,64 | 0,68 |
 
 **Validation étendue** (`13_validate_cvae.py` → `validation_extended.csv`, `positive_controls.csv`) : en plus du
-r de Pearson, concordance de signe (68–93 % des gènes ; 91–100 % parmi les 10 % d'effets linéaires les plus forts),
-recouvrement des 100 gènes les plus touchés (36–85) et pente de régression (0,22–0,81 : le CVAE **sous-estime
-l'amplitude** des effets, il faut lire classements et signes). Contrôles positifs XX→XY : *DDX3Y* monte (+1,7 log2) et *XIST* baisse (−0,6 à −0,8) dans les deux tissus. Limite : cet accord est une cohérence interne (mêmes
+r de Pearson, concordance de signe (66–91 % des gènes ; 87–100 % parmi les 10 % d'effets linéaires les plus forts),
+recouvrement des 100 gènes les plus touchés (33–88) et pente de régression (0,21–0,74 : le CVAE **sous-estime
+l'amplitude** des effets, il faut lire classements et signes). Contrôles positifs XX→XY : *DDX3Y* monte (+1,7 à +1,9 log2) et *XIST* baisse (−0,6 à −0,8) dans les deux tissus. Limite : cet accord est une cohérence interne (mêmes
 souris), pas une validation externe.
 
 Le CVAE retrouve donc les effets du modèle linéaire sans en avoir la formule : c'est le
@@ -385,3 +385,18 @@ Si l'un des trois échoue, c'est une erreur de traitement en amont, pas un résu
    pas un détail méthodologique.
 9. **L'importance SHAP est biaisée** par la puissance statistique (expression moyenne) et par
    les valeurs manquantes imputées à zéro pour les gènes sans orthologue souris.
+
+
+---
+
+## Annexe — Correspondance souris → humain et onglet « Intégration & maladie »
+
+* `mouse_to_human()` (`src/common.py`) renvoie désormais deux niveaux : `1:1` (orthologue strict MGI, prioritaire)
+  et `symbol` (repli : symbole souris en majuscules = symbole humain libre, sans ambiguïté). Les résultats FCG
+  portent la colonne `ortholog_method`. Le repli est **moins rigoureux** (risque de paralogue) : à signaler.
+  Effet : 3 892 → 4 027 gènes avec décomposition hormone/chromosome/gonade ; CVAE : 4 712 gènes.
+* Les graphes/GNN (`09`, `10`) n'ont **pas** été relancés : leurs variables FCG reposent encore sur les orthologues 1:1.
+* Onglet **Intégration & maladie** : effets sexe / hormone / caryotype / plaque pour le gène, puis recoupements
+  entre listes de gènes (test exact de Fisher, 8 croisements non corrigés pour les tests multiples).
+  Résultat global : fort recoupement sexe × caryotype (gènes du X), pas de recoupement démontré sexe × hormone
+  ni sexe × plaque ; aucun effet sexe × plaque significatif (GSE43292 : 6 femmes, 26 hommes → faible puissance).

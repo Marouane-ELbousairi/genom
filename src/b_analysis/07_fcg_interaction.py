@@ -106,12 +106,14 @@ def main():
             f"interaction={(a.padj_interaction < PADJ).sum()}")
     res = pd.concat(res, ignore_index=True)
     coefs = pd.concat(coefs, ignore_index=True)
-    mh = mouse_to_human().set_index("mouse")["human"]
+    mm_ = mouse_to_human()
+    mh, meth = mm_.set_index("mouse")["human"], mm_.set_index("mouse")["method"]
     ann = gene_annotation().drop_duplicates("symbol").set_index("symbol")
     out = []
     for d in (res, coefs):
         d = d.rename(columns={"gene": "gene_mouse"})
         d["gene"] = d.gene_mouse.map(mh)              # orthologue humain (NaN si absent)
+        d["ortholog_method"] = d.gene_mouse.map(meth)  # "1:1" (strict) ou "symbol" (repli par le nom)
         d["chrom_class"] = d.gene.map(ann.chrom_class).fillna("unknown")  # chromosome humain
         out.append(d)
     res, coefs = out

@@ -1,9 +1,9 @@
 tissue,effect,n_genes,pearson_r,spearman_rho,sign_agreement,sign_agreement_top10pct,top100_overlap,slope
-inguinal adipose,chrom_XX_to_XY,3511,0.634,0.546,0.688,0.929,41,0.22
-inguinal adipose,gonad_ov_to_testes,3511,0.981,0.964,0.926,1.0,85,0.81
-inguinal adipose,hormone_none_to_E2,3511,0.882,0.838,0.833,0.997,73,0.41
-inguinal adipose,hormone_none_to_T,3511,0.631,0.551,0.682,0.909,36,0.22
-liver,chrom_XX_to_XY,3471,0.714,0.598,0.716,0.931,46,0.39
-liver,gonad_ov_to_testes,3471,0.966,0.925,0.876,1.0,83,0.73
-liver,hormone_none_to_E2,3471,0.823,0.739,0.765,0.98,66,0.44
-liver,hormone_none_to_T,3471,0.933,0.884,0.851,1.0,81,0.5
+inguinal adipose,chrom_XX_to_XY,3630,0.679,0.662,0.741,0.967,37,0.24
+inguinal adipose,gonad_ov_to_testes,3630,0.974,0.946,0.909,1.0,88,0.74
+inguinal adipose,hormone_none_to_E2,3630,0.866,0.816,0.823,0.972,72,0.44
+inguinal adipose,hormone_none_to_T,3630,0.561,0.458,0.66,0.868,35,0.21
+liver,chrom_XX_to_XY,3599,0.643,0.53,0.685,0.869,33,0.38
+liver,gonad_ov_to_testes,3599,0.958,0.913,0.877,1.0,83,0.67
+liver,hormone_none_to_E2,3599,0.827,0.737,0.762,0.972,63,0.42
+liver,hormone_none_to_T,3599,0.911,0.842,0.832,0.997,79,0.51
