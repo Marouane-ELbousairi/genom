@@ -1,6 +1,8 @@
 [server]
 headless = true
 enableStaticServing = true
+fileWatcherType = "none"   # pas de surveillance des fichiers en production : démarrage et relances plus légers
+runOnSave = false
 maxUploadSize = 50
 
 [browser]

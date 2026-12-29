@@ -103,7 +103,7 @@ def nf(x: float, d: int = 3) -> str:
     return s if LANG == "en" else s.replace(".", ",")
 
 
-@st.cache_data
+@st.cache_resource(show_spinner=False)
 def load(rel: str):
     p = RES / rel
     if not p.exists():
@@ -111,7 +111,7 @@ def load(rel: str):
     return pd.read_parquet(p) if p.suffix == ".parquet" else pd.read_csv(p)
 
 
-@st.cache_data
+@st.cache_resource(show_spinner=False, max_entries=3)  # une matrice peut peser ~100 Mo : on n'en garde que 3
 def expr(ds: str):
     p = PROC / ds
     if not (p / "expr.parquet").exists():
@@ -136,8 +136,28 @@ metrics, cvae = load("gnn/metrics.csv"), load("cvae/counterfactual_effects.parqu
 all_genes = sorted(set().union(*[set(d.gene.dropna()) for d in (de_sex, de_h, de_c, fcg)
                                  if d is not None and "gene" in d])) or ["XIST"]
 
+@st.cache_resource(show_spinner=False)
+def _dosage_bins(_xd) -> pd.DataFrame:
+    """Histogramme pré-calculé (densité par classe de chromosome) : quelques centaines de nombres au lieu de ~15 000 points envoyés au navigateur."""
+    sub = _xd[_xd.chrom_class.isin(["X", "autosome"])]
+    edges_ = np.linspace(sub.XX_minus_XY.quantile(0.001), sub.XX_minus_XY.quantile(0.999), 121)
+    rows = []
+    for cls, g in sub.groupby("chrom_class"):
+        h, _e = np.histogram(g.XX_minus_XY.clip(edges_[0], edges_[-1]), bins=edges_, density=True)
+        rows.append(pd.DataFrame({"x": (edges_[:-1] + edges_[1:]) / 2, "density": h, "chrom_class": cls}))
+    return pd.concat(rows)
+
+
+def dosage_histogram(xd, title: str):
+    b = _dosage_bins(xd)
+    fig = px.bar(b, x="x", y="density", color="chrom_class", barmode="overlay", opacity=0.6, title=title,
+                 labels={"x": "XX_minus_XY", "density": _("densité", "density"), "chrom_class": "chrom_class"})
+    fig.update_traces(marker_line_width=0)
+    return fig
+
+
 # ------------------------------------------------------------------ couverture et synthèse par gène
-@st.cache_data
+@st.cache_resource(show_spinner=False)
 def gene_sets() -> dict:
     """Ensembles de gènes couverts par chaque source (calculé une fois)."""
     g = lambda d: set(d.gene.dropna()) if d is not None else set()
@@ -223,7 +243,7 @@ def ax(k: str) -> str:
     return _(*AXES[k])
 
 
-@st.cache_data
+@st.cache_resource(show_spinner=False)
 def evidence_long() -> pd.DataFrame:
     """Tous les contrastes humains au même format : axe, étiquette, logFC, se, significant."""
     parts = []
@@ -245,7 +265,7 @@ def evidence_long() -> pd.DataFrame:
     return pd.concat(parts, ignore_index=True)
 
 
-@st.cache_data
+@st.cache_resource(show_spinner=False)
 def global_flags() -> pd.DataFrame:
     """Un drapeau booléen par gène et par axe (définitions affichées à l'écran)."""
     ev = evidence_long()
@@ -261,7 +281,7 @@ def global_flags() -> pd.DataFrame:
     return f
 
 
-@st.cache_data
+@st.cache_resource(show_spinner=False)
 def overlap_table() -> pd.DataFrame:
     from scipy.stats import fisher_exact
     f = global_flags()
@@ -309,10 +329,11 @@ tabs = st.tabs([_("Vue d'ensemble", "Overview"), _("Intégration & maladie", "In
                 _("Sexe (humain)", "Sex (human)"), _("Hormones", "Hormones"),
                 _("Chromosomes", "Chromosomes"), _("Hormone × chromosome", "Hormone × chromosome"),
                 _("Réseau", "Network"), _("IA explicable", "Explainable AI"),
-                _("CVAE contrefactuel", "Counterfactual CVAE"), _("Enrichissements", "Enrichment")])
+                _("CVAE contrefactuel", "Counterfactual CVAE"), _("Enrichissements", "Enrichment")],
+               key="main_tabs", on_change="rerun")  # on_change : l'onglet ouvert est connu, les autres ne sont pas calculés
 
 # ------------------------------------------------------------------ 1. vue d'ensemble
-with tabs[0]:
+def _render_tab0():
     st.header(gene)
     c1, c2, c3, c4 = st.columns(4)
     if de_sex is not None:
@@ -379,9 +400,13 @@ with tabs[0]:
                       "données humaines, qui ne dépendent pas de cet appariement.",
                       "The other human-data tabs remain complete for this gene: they rely on human data, which "
                       "do not depend on this ortholog mapping."))
+with tabs[0]:
+    if tabs[0].open:
+        _render_tab0()
+
 
 # ------------------------------------------------------------------ 1b. intégration & maladie
-with tabs[1]:
+def _render_tab1():
     st.header(_("Hormones × chromosomes × maladie : que montrent les données ?",
                 "Hormones × chromosomes × disease: what do the data show?"))
     st.markdown(_(
@@ -515,9 +540,13 @@ with tabs[1]:
             "- **GSE171709**: oestradiol on endothelial / smooth-muscle progenitors (plaque cell types).\n"
             "- **GSE193817**: aortic smooth-muscle cells from 151 donors (sex difference).\n"
             "- In the *Explainable AI* tab, atherosclerosis features carry the most weight in the model (≈ 67% of SHAP importance)."))
+with tabs[1]:
+    if tabs[1].open:
+        _render_tab1()
+
 
 # ------------------------------------------------------------------ 2. sexe
-with tabs[2]:
+def _render_tab2():
     if de_sex is not None:
         g = de_sex[de_sex.gene == gene].copy()
         g["label"] = g.dataset + " · " + g.contrast
@@ -527,7 +556,9 @@ with tabs[2]:
                                  f"{gene}: log2FC females − males (95% CI)"))
         fig.add_vline(x=0, line_dash="dot")
         st.plotly_chart(fig, width="stretch")
-        ds = st.selectbox(_("Distribution dans", "Distribution in"), [d for d in sorted(de_sex.dataset.unique())])
+        _dsl = sorted(de_sex.dataset.unique())
+        ds = st.selectbox(_("Distribution dans", "Distribution in"), _dsl,
+                          index=_dsl.index("GTEx_heart_left_ventricle") if "GTEx_heart_left_ventricle" in _dsl else 0)
         X, m = expr(ds)
         if X is not None and gene in X.index:
             d = pd.DataFrame({"expr": X.loc[gene, m.index].values, "sex": m.sex.values,
@@ -536,9 +567,13 @@ with tabs[2]:
                                    labels={"expr": _("log2 expression", "log2 expression"),
                                            "sex": _("sexe", "sex")}), width="stretch")
         st.dataframe(g[["dataset", "contrast", "logFC", "t", "padj", "significant"]], width="stretch")
+with tabs[2]:
+    if tabs[2].open:
+        _render_tab2()
+
 
 # ------------------------------------------------------------------ 3. hormones
-with tabs[3]:
+def _render_tab3():
     if de_h is not None:
         h = de_h[de_h.gene == gene].copy()
         h["label"] = h.dataset + " · " + h.cell_type + " · " + h.contrast
@@ -551,9 +586,13 @@ with tabs[3]:
         st.subheader(_("Récepteurs hormonaux par dataset", "Hormone receptors by dataset"))
         st.plotly_chart(px.density_heatmap(rec, x="dataset", y="gene", z="mean_log2", histfunc="avg",
                                            color_continuous_scale="Viridis"), width="stretch")
+with tabs[3]:
+    if tabs[3].open:
+        _render_tab3()
+
 
 # ------------------------------------------------------------------ 4. chromosomes
-with tabs[4]:
+def _render_tab4():
     X, m = expr("GSE145079")
     if X is not None and gene in X.index:
         d = pd.DataFrame({"expr": X.loc[gene, m.index].values, "karyotype": m.sex_chrom.values})
@@ -568,16 +607,18 @@ with tabs[4]:
     if de_c is not None:
         st.dataframe(de_c[de_c.gene == gene][["contrast", "logFC", "t", "padj", "significant"]])
     if xdos is not None:
-        fig = px.histogram(xdos[xdos.chrom_class.isin(["X", "autosome"])], x="XX_minus_XY", color="chrom_class",
-                           barmode="overlay", histnorm="probability density", nbins=120,
-                           title=_("Dosage : log2(XX/XY) — gènes du X vs autosomes",
-                                   "Dosage: log2(XX/XY) — X-linked genes vs autosomes"))
+        fig = dosage_histogram(xdos, _("Dosage : log2(XX/XY) — gènes du X vs autosomes",
+                                       "Dosage: log2(XX/XY) — X-linked genes vs autosomes"))
         if gene in set(xdos.gene):
             fig.add_vline(x=float(xdos.set_index("gene").loc[gene, "XX_minus_XY"]), line_color="red")
         st.plotly_chart(fig, width="stretch")
+with tabs[4]:
+    if tabs[4].open:
+        _render_tab4()
+
 
 # ------------------------------------------------------------------ 5. interaction FCG
-with tabs[5]:
+def _render_tab5():
     X, m = expr("GSE176033")
     if X is not None and gene in X.index:
         d = m.assign(expr=X.loc[gene, m.index].values)
@@ -598,9 +639,13 @@ with tabs[5]:
         st.dataframe(fcg[fcg.gene == gene].filter(regex="tissue|padj_|frac_|dominant"), width="stretch")
     if fcg_coef is not None:
         st.dataframe(fcg_coef[fcg_coef.gene == gene][["tissue", "coef", "logFC", "padj"]])
+with tabs[5]:
+    if tabs[5].open:
+        _render_tab5()
+
 
 # ------------------------------------------------------------------ 6. réseau
-with tabs[6]:
+def _render_tab6():
     if edges is not None:
         sub = edges[(edges.src == gene) | (edges.dst == gene)]
         st.write(_(f"{len(sub)} voisins directs ({sub.etype.value_counts().to_dict()})",
@@ -633,9 +678,13 @@ with tabs[6]:
                       "Essayez ESR1 ou un gène très étudié.",
                       "No link recorded for this gene (no TF→target, ESR1 ChIP-seq or strong co-expression). "
                       "Try ESR1 or a well-studied gene."))
+with tabs[6]:
+    if tabs[6].open:
+        _render_tab6()
+
 
 # ------------------------------------------------------------------ 7. IA explicable
-with tabs[7]:
+def _render_tab7():
     if metrics is not None:
         n_seeds = metrics.seed.nunique()
         st.subheader(_(f"Comparaison des modèles (ensemble de test, {n_seeds} graines)",
@@ -741,9 +790,13 @@ for SHAP interpretation. The model **prioritises hypotheses**; it demonstrates n
                                        f"Local SHAP: why the model ranks {gene} this way"),
                                labels={"x": _("contribution (log-odds)", "contribution (log-odds)"), "y": ""}),
                         width="stretch")
+with tabs[7]:
+    if tabs[7].open:
+        _render_tab7()
+
 
 # ------------------------------------------------------------------ 8. CVAE
-with tabs[8]:
+def _render_tab8():
     if cvae is not None:
         c = cvae[cvae.gene == gene]
         if len(c):
@@ -828,9 +881,13 @@ individual ground truth. Validation is therefore **indirect**, through three che
                                    title=_("Espace latent : idéalement SANS structure liée aux conditions",
                                            "Latent space: ideally WITHOUT structure linked to the conditions")),
                         width="stretch")
+with tabs[8]:
+    if tabs[8].open:
+        _render_tab8()
+
 
 # ------------------------------------------------------------------ 9. enrichissements
-with tabs[9]:
+def _render_tab9():
     if enr is not None:
         q = st.selectbox(_("Liste de gènes", "Gene list"), sorted(enr["query"].unique()))
         e = enr[enr["query"] == q].sort_values("Adjusted P-value").head(25)
@@ -840,3 +897,7 @@ with tabs[9]:
         hits = enr[enr.Genes.str.contains(rf"(?:^|;){gene}(?:;|$)", regex=True)]
         st.write(_(f"Voies contenant {gene} :", f"Pathways containing {gene}:"))
         st.dataframe(hits[["query", "Term", "Adjusted P-value"]].head(50))
+with tabs[9]:
+    if tabs[9].open:
+        _render_tab9()
+
